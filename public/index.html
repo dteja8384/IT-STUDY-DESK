@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT StudyDesk — KITS B.Tech IT Class Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1e1b4b;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 14%, rgba(20, 184, 166, 0.18) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(249, 115, 22, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(236, 72, 153, 0.12) 0%, transparent 38%),
+        linear-gradient(135deg, #eef2ff 0%, #f0fdfa 38%, #fefce8 72%, #fff1f2 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .smooth-all { transition: all 0.42s var(--ease-slow); }
+
+    .sidebar-vibrant {
+      background: linear-gradient(170deg, #1e1b4b 0%, #4338ca 38%, #0f766e 82%, #0d9488 100%);
+      box-shadow: 8px 0 36px -12px rgba(49, 46, 129, 0.35);
+    }
+
+    .topbar-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(199, 210, 254, 0.75);
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px -12px rgba(79, 70, 229, 0.14), 0 4px 12px -4px rgba(13, 148, 136, 0.08);
+      transition: transform 0.48s var(--ease-slow), box-shadow 0.48s var(--ease-slow);
+    }
+
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -14px rgba(79, 70, 229, 0.22), 0 8px 18px -6px rgba(13, 148, 136, 0.12);
+    }
+
+    .nav-btn { transition: all 0.38s var(--ease-slow); }
+    .nav-btn.active {
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateX(4px);
+    }
+    .nav-btn:not(.active):hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.5);
+      transition: all 0.38s var(--ease-slow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(225, 29, 72, 0.45);
+      transition: all 0.38s var(--ease-slow);
+    }
+    .btn-coral:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .input-colorful {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #c7d2fe;
+      color: #1e1b4b;
+      transition: all 0.32s var(--ease-slow);
+    }
+    .input-colorful:focus {
+      outline: none;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+    }
+
+    .view-panel { display: none; opacity: 0; }
+    .view-panel.active {
+      display: block;
+      animation: fadeSlide 0.55s var(--ease-slow) forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-card { animation: modalPop 0.42s var(--ease-slow) forwards; }
+
+    .mobile-bottom-nav {
+      background: linear-gradient(100deg, #1e1b4b 0%, #4338ca 48%, #0f766e 100%);
+      box-shadow: 0 -10px 28px -6px rgba(49, 46, 129, 0.35);
+    }
+
+    .progress-fill {
+      transition: width 0.7s var(--ease-slow);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(224, 231, 255, 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #14b8a6); border-radius: 99px; }
+    body:not(.is-admin) .admin-only { display: none !important; }
+    body.is-admin .guest-only { display: none !important; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 shrink-0 sidebar-vibrant text-white p-5 sticky top-0 h-screen z-30">
+      <div class="flex items-center gap-3.5 pb-5 mb-5 border-b border-white/20">
+        <img src="https://d107tomoq7qta0.cloudfront.net/images/universities-logos/kkr-and-ksr-institute-of-technology-and-sciences-1d3376a3-9a80-483b-9039-908e721f5708-1675835927jpg"
+             onerror="this.onerror=null;this.src='/icon.png';"
+             alt="KITS Autonomous Logo" class="w-12 h-12 rounded-2xl object-contain bg-white p-1 shadow-lg border-2 border-amber-200/80 shrink-0" />
+        <div class="min-w-0">
+          <h2 class="font-extrabold text-lg leading-tight truncate">IT StudyDesk</h2>
+          <p class="text-xs text-teal-100 font-medium mt-0.5">KITS Vinjanampadu • IT</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5 flex-1">
+        <button type="button" data-tab="home" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white">
+          <i data-lucide="home" class="w-5 h-5 text-amber-200"></i>
+          <span>Hub Home</span>
+        </button>
+        <button type="button" data-tab="library" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90">
+          <i data-lucide="library" class="w-5 h-5 text-sky-200"></i>
+          <span>Notes & PDFs</span>
+          <span id="navNotesCount" class="ml-auto text-xs bg-white/20 px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button type="button" data-tab="guides" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90">
+          <i data-lucide="compass" class="w-5 h-5 text-emerald-200"></i>
+          <span>Study Guidance</span>
+        </button>
+        <button type="button" data-tab="labs" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90">
+          <i data-lucide="flask-conical" class="w-5 h-5 text-rose-200"></i>
+          <span>Lab Records</span>
+        </button>
+        <button type="button" data-tab="notices" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90">
+          <i data-lucide="megaphone" class="w-5 h-5 text-amber-200"></i>
+          <span>Notices & Schedule</span>
+        </button>
+        <button type="button" data-tab="saved" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90">
+          <i data-lucide="bookmark" class="w-5 h-5 text-fuchsia-200"></i>
+          <span>Saved Bookmarks</span>
+          <span id="navSavedCount" class="ml-auto text-xs bg-amber-400/90 text-indigo-950 font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </nav>
+
+      <!-- Creator & Print Service Card -->
+      <div class="pt-4 mt-4 border-t border-white/20 space-y-2.5">
+        <div class="rounded-2xl bg-white/14 backdrop-blur border border-white/25 p-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-orange-500 text-indigo-950 font-extrabold text-sm flex items-center justify-center shadow shrink-0">DT</div>
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-teal-100 font-bold">Created By</div>
+            <div class="text-xs font-extrabold text-white truncate">Donepudi Teja</div>
+            <div class="text-[10px] text-indigo-100/90 truncate">B.Tech IT • KITS Guntur</div>
+          </div>
+        </div>
+        <a href="https://teja-printing-services-4.onrender.com" target="_blank" rel="noopener"
+           class="block rounded-2xl bg-gradient-to-br from-orange-400/90 to-rose-500/90 hover:from-orange-400 hover:to-rose-500 p-3.5 text-white shadow-lg smooth-all">
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            Need Record Printouts?
+          </div>
+          <p class="text-[11px] text-orange-50 mt-1 leading-snug">Order next-day morning college delivery on Teja Printing Service →</p>
+        </a>
+        <button type="button" id="sidebarAdminLoginBtn" class="guest-only w-full text-xs font-extrabold bg-white text-indigo-900 hover:bg-amber-50 px-3 py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-md smooth-all">
+          <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i> Admin Login
+        </button>
+        <div class="admin-only rounded-2xl bg-emerald-400/20 border border-emerald-200/40 p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-emerald-100">
+            <span class="flex items-center gap-1.5 truncate"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i> <span id="sidebarAdminUser">Admin Active</span></span>
+            <button type="button" id="sidebarLogoutBtn" class="px-2 py-0.5 rounded-lg bg-rose-500/90 hover:bg-rose-500 text-white text-[10px] font-bold smooth-all">Logout</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="exportHubBtn" class="flex-1 text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1.5 rounded-xl flex items-center justify-center gap-1 smooth-all">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup
+            </button>
+            <label class="flex-1 text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1.5 rounded-xl flex items-center justify-center gap-1 smooth-all cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restore
+              <input id="importHubInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-10">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 topbar-glass px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://d107tomoq7qta0.cloudfront.net/images/universities-logos/kkr-and-ksr-institute-of-technology-and-sciences-1d3376a3-9a80-483b-9039-908e721f5708-1675835927jpg"
+               onerror="this.onerror=null;this.src='/icon.png';"
+               alt="KITS Logo" class="lg:hidden w-10 h-10 rounded-xl object-contain bg-white p-0.5 shadow-md border border-indigo-200 shrink-0" />
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-indigo-950 truncate">IT StudyDesk Hub</h1>
+            <p id="pageSubtitle" class="text-xs text-teal-700 font-medium truncate">All notes, PDFs, lab records & study guides for your IT class</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="headerAdminLoginBtn" class="guest-only btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Admin Login</span>
+          </button>
+          <button type="button" id="openAddNoteBtn" class="admin-only btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Upload PDF / Note</span>
+          </button>
+          <button type="button" id="openAddNoticeBtn" class="admin-only btn-coral px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <i data-lucide="bell-plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Post Notice</span>
+          </button>
+          <button type="button" id="headerLogoutBtn" class="admin-only px-3 py-2 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-extrabold flex items-center gap-1.5 smooth-all" title="Admin Logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="flex-1 px-4 sm:px-6 pt-5 max-w-7xl w-full mx-auto">
+
+        <!-- ==================== TAB 1: HOME ==================== -->
+        <section id="tab-home" class="view-panel active space-y-6">
+          <!-- Hero Welcome Banner with KITS Vinjanampadu Campus Photo -->
+          <div class="rounded-3xl text-white p-6 sm:p-7 shadow-xl relative overflow-hidden border border-white/50">
+            <img src="https://www.kitsguntur.ac.in/imagesnew/slider/home4/slide1.jpg"
+                 alt="KITS Engineering College, Vinjanampadu Campus"
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-950/90 via-indigo-900/75 to-teal-900/72"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold border border-white/25">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+                    KITS, VINJANAMPADU • B.TECH IT
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/90 text-indigo-950 text-xs font-extrabold shadow">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Created by Donepudi Teja
+                  </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow">KKR &amp; KSR Institute of Technology — IT StudyDesk</h2>
+                <p class="text-sm text-indigo-50 mt-2 leading-relaxed drop-shadow-sm">
+                  Organize every lecture note, PDF manual, lab record, question bank, and exam revision checklist in one colorful, easy-to-use desk built for IT classmates.
+                </p>
+                <div class="flex flex-wrap gap-2.5 mt-4">
+                  <button type="button" data-goto="library" class="bg-white text-indigo-800 hover:bg-amber-50 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow-md smooth-all">Browse Notes &amp; PDFs</button>
+                  <button type="button" data-goto="guides" class="bg-teal-500/40 hover:bg-teal-500/60 backdrop-blur border border-white/40 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold smooth-all">Open Study Roadmaps</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="rounded-2xl bg-white/15 backdrop-blur border border-white/25 p-3.5 text-center min-w-[110px]">
+                  <div id="statNotes" class="text-2xl font-extrabold">0</div>
+                  <div class="text-[11px] text-teal-100 font-semibold">Notes & PDFs</div>
+                </div>
+                <div class="rounded-2xl bg-white/15 backdrop-blur border border-white/25 p-3.5 text-center min-w-[110px]">
+                  <div id="statProgress" class="text-2xl font-extrabold">0%</div>
+                  <div class="text-[11px] text-amber-100 font-semibold">Syllabus Ready</div>
+                </div>
+                <div class="rounded-2xl bg-white/15 backdrop-blur border border-white/25 p-3.5 text-center min-w-[110px]">
+                  <div id="statLabsDone" class="text-2xl font-extrabold">0</div>
+                  <div class="text-[11px] text-emerald-100 font-semibold">Labs Ready</div>
+                </div>
+                <div class="rounded-2xl bg-white/15 backdrop-blur border border-white/25 p-3.5 text-center min-w-[110px]">
+                  <div id="statSaved" class="text-2xl font-extrabold">0</div>
+                  <div class="text-[11px] text-rose-100 font-semibold">Bookmarked</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Front Panel: Clear KITS Campus Photo & Google Maps Route Card -->
+          <div class="card-glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-indigo-200/80 shadow-xl">
+            <div class="lg:col-span-7 relative min-h-[240px] sm:min-h-[280px] overflow-hidden bg-indigo-950">
+              <img src="https://www.kitsguntur.ac.in/imagesnew/slider/home4/slide1.jpg"
+                   onerror="this.onerror=null;this.src='https://assets.allegiance-educare.com/colleges/1661844779WhatsApp%20Image%202022-08-24%20at%2011.27.55%20AM.webp';"
+                   alt="KITS Engineering College, Vinjanampadu Campus"
+                   class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" />
+              <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-950/80 backdrop-blur text-white text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/20">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-300"></i>
+                  KITS Campus — Vinjanampadu, Guntur
+                </span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-5 sm:p-6 bg-gradient-to-br from-indigo-50 via-teal-50/70 to-amber-50/70 flex flex-col justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-[11px] font-extrabold mb-2.5">
+                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                  CAMPUS ROUTE &amp; LOCATION
+                </span>
+                <h3 class="text-lg font-extrabold text-indigo-950 leading-snug">KKR &amp; KSR Institute of Technology &amp; Sciences</h3>
+                <p class="text-xs sm:text-sm text-indigo-800/85 mt-1.5 leading-relaxed">
+                  Vinjanampadu, Vatticherukuru Mandal, Guntur - 522017, Andhra Pradesh
+                </p>
+                <div class="mt-3 space-y-1.5 text-xs text-indigo-900 font-medium">
+                  <div class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-teal-600"></i> Mon–Sat: 9:30 AM – 4:30 PM</div>
+                  <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-indigo-600"></i> 0863-2286666</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=KKR+and+KSR+Institute+of+Technology+and+Sciences+Vinjanampadu+Guntur+522017" target="_blank" rel="noopener"
+                   class="flex-1 btn-primary px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="route" class="w-4 h-4"></i> Get Route (Google Maps)
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=KKR+and+KSR+Institute+of+Technology+and+Sciences+Vinjanampadu+Guntur+522017" target="_blank" rel="noopener"
+                   class="px-4 py-2.5 rounded-2xl bg-white hover:bg-amber-50 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 smooth-all whitespace-nowrap">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-rose-500"></i> View Map
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Quick Cards -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">Jump Into a Subject</h3>
+              <button type="button" data-goto="library" class="text-xs font-bold text-indigo-600 hover:underline">See All Resources →</button>
+            </div>
+            <div id="subjectCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Two Column Bottom Overview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 card-glass rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <div>
+                  <h3 class="text-base font-extrabold text-indigo-950">Recently Added Notes & PDFs</h3>
+                  <p class="text-xs text-teal-700">Tap any card to preview topics or open the link</p>
+                </div>
+                <button type="button" data-goto="library" class="text-xs font-bold text-indigo-600">View Library</button>
+              </div>
+              <div id="homeRecentNotes" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-5 card-glass rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <div>
+                  <h3 class="text-base font-extrabold text-indigo-950">Pinned Class Notices</h3>
+                  <p class="text-xs text-rose-600">Exams, submissions & quick reminders</p>
+                </div>
+                <button type="button" data-goto="notices" class="text-xs font-bold text-rose-600">All Notices</button>
+              </div>
+              <div id="homeNoticesList" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: NOTES & PDF LIBRARY ==================== -->
+        <section id="tab-library" class="view-panel space-y-5">
+          <div class="card-glass rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-indigo-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="noteSearch" type="text" placeholder="Search notes, PDFs, units, topics, or keywords..."
+                       class="input-colorful w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm" />
+              </div>
+              <select id="noteTypeFilter" class="input-colorful px-3.5 py-2.5 rounded-2xl text-xs font-bold">
+                <option value="all">All Types</option>
+                <option value="Lecture Notes">Lecture Notes</option>
+                <option value="PDF Manual">PDF Manual</option>
+                <option value="Question Bank">Question Bank</option>
+                <option value="Cheat Sheet">Cheat Sheet</option>
+                <option value="Lab Record">Lab Record</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2" id="subjectFilterChips"></div>
+          </div>
+
+          <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 3: STUDY GUIDANCE ==================== -->
+        <section id="tab-guides" class="view-panel space-y-5">
+          <div class="rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/20 px-3 py-1 rounded-full mb-2">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i> INTERACTIVE REVISION TRACKER
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Study Guidance & Exam Checklists</h2>
+              <p class="text-sm text-emerald-50 mt-1">Tick off topics as you finish studying — watch your class prep progress grow smoothly!</p>
+            </div>
+            <div class="rounded-2xl bg-white/20 border border-white/30 px-5 py-3 text-center shrink-0">
+              <div id="guideOverallPct" class="text-3xl font-extrabold">0%</div>
+              <div class="text-xs font-bold text-teal-100">Overall Done</div>
+            </div>
+          </div>
+
+          <div id="studyGuidesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ==================== TAB 4: LAB RECORDS ==================== -->
+        <section id="tab-labs" class="view-panel space-y-5">
+          <div class="card-glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-indigo-950">Lab Experiments & Record Tracker</h2>
+              <p class="text-xs text-teal-700">Track C Lab, DTI, IT Workshop, AI Tools Lab, EWS Workshop, Physics & Electronics records</p>
+            </div>
+            <button type="button" id="addLabBtn" class="admin-only btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Experiment
+            </button>
+          </div>
+          <div id="labsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 5: NOTICES & SCHEDULE ==================== -->
+        <section id="tab-notices" class="view-panel space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-indigo-950">Class Notice Board</h3>
+                <button type="button" id="noticeTabAddBtn" class="admin-only text-xs font-bold text-rose-600 hover:underline">+ New Notice</button>
+              </div>
+              <div id="noticesFullList" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-6 card-glass rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-extrabold text-indigo-950">Weekly Study Planner (Sample)</h3>
+                  <p class="text-xs text-indigo-600">Balanced daily focus for 1st Year IT subjects</p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">Evening Routine</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100 flex justify-between items-center"><strong class="text-indigo-900">Mon</strong><span class="text-indigo-700 font-medium">C Programming + CodeTantra Practice</span></div>
+                <div class="p-3 rounded-2xl bg-teal-50 border border-teal-100 flex justify-between items-center"><strong class="text-teal-900">Tue</strong><span class="text-teal-700 font-medium">Linear Algebra Proofs & Matrix Problems</span></div>
+                <div class="p-3 rounded-2xl bg-orange-50 border border-orange-100 flex justify-between items-center"><strong class="text-orange-900">Wed</strong><span class="text-orange-700 font-medium">Physics Derivations & Lab Record Prep</span></div>
+                <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100 flex justify-between items-center"><strong class="text-rose-900">Thu</strong><span class="text-rose-700 font-medium">Electronics Circuits & Diode Characteristics</span></div>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100 flex justify-between items-center"><strong class="text-amber-900">Fri</strong><span class="text-amber-700 font-medium">DTI / ESP32 Experiments & Mini-Project</span></div>
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100 flex justify-between items-center"><strong class="text-emerald-900">Sat</strong><span class="text-emerald-700 font-medium">Previous Question Papers & Weekly Revision</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: BOOKMARKS ==================== -->
+        <section id="tab-saved" class="view-panel space-y-5">
+          <div class="card-glass rounded-3xl p-5">
+            <h2 class="text-lg font-extrabold text-indigo-950 flex items-center gap-2">
+              <i data-lucide="bookmark-check" class="w-5 h-5 text-fuchsia-600"></i>
+              Your Bookmarked Notes & PDFs
+            </h2>
+            <p class="text-xs text-indigo-600 mt-0.5">Quick-access shelf for last-minute exam revision</p>
+          </div>
+          <div id="savedGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 mobile-bottom-nav px-2 py-2 flex items-center justify-around">
+      <button type="button" data-tab="home" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white px-2.5 py-1 rounded-xl bg-white/20">
+        <i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-bold">Home</span>
+      </button>
+      <button type="button" data-tab="library" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white/80 px-2.5 py-1 rounded-xl">
+        <i data-lucide="library" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Notes</span>
+      </button>
+      <button type="button" data-tab="guides" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white/80 px-2.5 py-1 rounded-xl">
+        <i data-lucide="compass" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Guides</span>
+      </button>
+      <button type="button" data-tab="labs" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white/80 px-2.5 py-1 rounded-xl">
+        <i data-lucide="flask-conical" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Labs</span>
+      </button>
+      <button type="button" data-tab="notices" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white/80 px-2.5 py-1 rounded-xl">
+        <i data-lucide="megaphone" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Notices</span>
+      </button>
+      <button type="button" data-tab="saved" class="mob-nav-btn flex flex-col items-center gap-0.5 text-white/80 px-2.5 py-1 rounded-xl">
+        <i data-lucide="bookmark" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Add Note / PDF Modal -->
+  <div id="noteModal" class="hidden fixed inset-0 z-50 bg-indigo-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl overflow-hidden modal-card max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-indigo-600 to-teal-600 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">Add Note / PDF Resource</h3>
+        <button type="button" data-close="noteModal" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="noteForm" class="p-6 space-y-3.5 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Title *</label>
+          <input id="noteTitleInput" required type="text" placeholder="e.g., Unit 2 Pointers & Arrays PDF" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Subject</label>
+            <select id="noteSubjectInput" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Resource Type</label>
+            <select id="noteTypeInput" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm">
+              <option value="Lecture Notes">Lecture Notes</option>
+              <option value="PDF Manual">PDF Manual</option>
+              <option value="Question Bank">Question Bank</option>
+              <option value="Cheat Sheet">Cheat Sheet</option>
+              <option value="Lab Record">Lab Record</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Unit / Module</label>
+            <input id="noteUnitInput" type="text" placeholder="e.g., Unit 2" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Pages (approx.)</label>
+            <input id="notePagesInput" type="number" min="1" value="12" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Attach PDF File from Device (Optional — Opens Directly)</label>
+          <input id="noteFileInput" type="file" accept=".pdf,application/pdf" class="input-colorful w-full px-3 py-2 rounded-2xl text-xs file:mr-3 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-800 hover:file:bg-indigo-200 cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Or Paste PDF / Google Drive / Video Link (Optional)</label>
+          <input id="noteUrlInput" type="url" placeholder="https://drive.google.com/..." class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Short Summary / Key Topics</label>
+          <textarea id="noteSummaryInput" rows="3" placeholder="Write key points, formulas, or exam tips included in this note..." class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="noteModal" class="px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-800 text-xs font-bold">Cancel</button>
+          <button type="submit" class="btn-primary px-5 py-2.5 rounded-2xl text-xs font-bold">Save to Class Hub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Note Preview / Reader Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-indigo-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden modal-card">
+      <div id="previewHeader" class="p-5 sm:p-6 text-white shrink-0"></div>
+      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+        <p id="previewSummary" class="text-sm text-indigo-900 leading-relaxed whitespace-pre-line"></p>
+        <div id="previewMeta" class="flex flex-wrap gap-2 text-xs"></div>
+
+        <!-- Interactive Lab Manual Experiment Reader (shown for uploaded PDF manuals) -->
+        <div id="previewManualSection" class="hidden space-y-3 pt-2 border-t border-indigo-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-600 text-white flex items-center justify-center">
+                <i data-lucide="book-open-text" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <div class="text-sm font-extrabold text-indigo-950">Interactive Manual Index & Experiments</div>
+                <div id="previewExpCount" class="text-[11px] font-semibold text-teal-700"></div>
+              </div>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="previewExpSearch" type="text" placeholder="Filter experiments or tools..." class="input-colorful w-full pl-8 pr-3 py-1.5 rounded-xl text-xs" />
+            </div>
+          </div>
+          <div id="previewExpList" class="space-y-2.5 max-h-[42vh] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+      <div class="px-5 sm:px-6 py-4 bg-indigo-50/60 border-t border-indigo-100 flex flex-wrap justify-end gap-2 shrink-0">
+        <button type="button" id="previewOpenPdfBtn" class="hidden btn-primary px-4 py-2 rounded-xl text-xs font-bold items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Open PDF File
+        </button>
+        <button type="button" id="previewDownloadPdfBtn" class="hidden px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 hover:bg-emerald-200 text-xs font-bold items-center gap-1.5 smooth-all">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
+        </button>
+        <a id="previewOpenLink" href="#" target="_blank" rel="noopener" class="hidden btn-primary px-4 py-2 rounded-xl text-xs font-bold items-center gap-1.5">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open Link
+        </a>
+        <button type="button" id="previewBookmarkBtn" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 smooth-all">Bookmark</button>
+        <button type="button" data-close="previewModal" class="px-4 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-800 text-xs font-bold hover:bg-indigo-50 smooth-all">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Interactive PDF Viewer Modal -->
+  <div id="pdfViewerModal" class="hidden fixed inset-0 z-[60] bg-indigo-950/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl h-[94vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden modal-card">
+      <!-- Top Bar -->
+      <div id="pdfViewerHeader" class="px-4 sm:px-5 py-3.5 text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="pdfViewerSubj" class="text-[10px] font-bold uppercase tracking-wider text-white/85 truncate">PDF Document</div>
+            <h3 id="pdfViewerTitle" class="text-sm sm:text-base font-extrabold truncate">Loading PDF...</h3>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="pdfNewTabBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold smooth-all" title="Open PDF in New Tab">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">New Tab</span>
+          </button>
+          <button type="button" id="pdfDownloadBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-400/95 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold smooth-all shadow" title="Download PDF">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+          </button>
+          <button type="button" data-close="pdfViewerModal" class="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white smooth-all" title="Close Viewer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div id="pdfControlsBar" class="px-4 py-2.5 bg-indigo-50/90 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="pdfPrevPage" class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 text-xs font-bold smooth-all flex items-center gap-1">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Prev
+          </button>
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-900">
+            <span>Page</span>
+            <input id="pdfPageInput" type="number" min="1" value="1" class="w-12 text-center font-extrabold text-indigo-700 bg-indigo-50 rounded-lg py-0.5 outline-none" />
+            <span>/ <span id="pdfTotalPages">1</span></span>
+          </div>
+          <button type="button" id="pdfNextPage" class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 text-xs font-bold smooth-all flex items-center gap-1">
+            Next <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="pdfZoomOut" class="px-2.5 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 text-xs font-bold smooth-all" title="Zoom Out">
+            <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+          </button>
+          <span id="pdfZoomLabel" class="px-2.5 py-1 rounded-xl bg-white border border-indigo-200 text-xs font-extrabold text-indigo-800 min-w-[54px] text-center">100%</span>
+          <button type="button" id="pdfZoomIn" class="px-2.5 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 text-xs font-bold smooth-all" title="Zoom In">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- PDF Canvas / Fallback Container -->
+      <div id="pdfCanvasScroll" class="flex-1 overflow-auto bg-gradient-to-b from-slate-200/80 via-indigo-100/40 to-teal-100/40 p-3 sm:p-5 flex flex-col items-center">
+        <div id="pdfLoadingState" class="hidden my-auto flex flex-col items-center gap-3 text-indigo-800">
+          <div class="w-10 h-10 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin"></div>
+          <div class="text-xs font-bold">Rendering PDF page...</div>
+        </div>
+        <canvas id="pdfRenderCanvas" class="rounded-xl shadow-2xl bg-white max-w-full"></canvas>
+        <iframe id="pdfFallbackFrame" class="hidden w-full h-full min-h-[70vh] rounded-xl border border-indigo-200 bg-white shadow-lg" title="PDF Document"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Notice Modal -->
+  <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-indigo-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden modal-card">
+      <div class="bg-gradient-to-r from-orange-500 to-rose-500 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">Post Class Notice</h3>
+        <button type="button" data-close="noticeModal" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="noticeForm" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Notice Headline *</label>
+          <input id="noticeTitleInput" required type="text" placeholder="e.g., Physics Lab Record Submission" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Tag</label>
+            <select id="noticeTagInput" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm">
+              <option value="Exam">Exam</option>
+              <option value="Lab">Lab</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Info">General Info</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-indigo-900 mb-1">Date</label>
+            <input id="noticeDateInput" type="date" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Details</label>
+          <textarea id="noticeBodyInput" rows="3" placeholder="Add room number, deadline, or short reminder..." class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="noticeModal" class="px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-800 text-xs font-bold">Cancel</button>
+          <button type="submit" class="btn-coral px-5 py-2.5 rounded-2xl text-xs font-bold">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Lab Modal -->
+  <div id="labModal" class="hidden fixed inset-0 z-50 bg-indigo-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden modal-card">
+      <div class="bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">Add Lab Experiment</h3>
+        <button type="button" data-close="labModal" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="labForm" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Experiment Title *</label>
+          <input id="labTitleInput" required type="text" placeholder="e.g., Exp 9: Ultrasonic Sensor with ESP32" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Subject Lab</label>
+          <select id="labSubjectInput" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Status</label>
+          <select id="labStatusInput" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="labModal" class="px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-800 text-xs font-bold">Cancel</button>
+          <button type="submit" class="btn-primary px-5 py-2.5 rounded-2xl text-xs font-bold">Add Experiment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Separate Admin Login Modal -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-[65] bg-indigo-950/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden modal-card">
+      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-lg leading-tight">Admin Login</h3>
+            <p class="text-[11px] text-indigo-100">Sign in to upload PDFs, post notices &amp; manage labs</p>
+          </div>
+        </div>
+        <button type="button" data-close="adminLoginModal" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="adminLoginForm" class="p-6 space-y-4">
+        <div id="adminLoginError" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Admin Username</label>
+          <input id="adminUsernameInput" required autocomplete="username" type="text" placeholder="Enter admin username" class="input-colorful w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1">Admin Password</label>
+          <div class="relative">
+            <input id="adminPasswordInput" required autocomplete="current-password" type="password" placeholder="Enter admin password" class="input-colorful w-full px-3.5 py-2.5 pr-10 rounded-2xl text-sm" />
+            <button type="button" id="toggleAdminPwdBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-400 hover:text-indigo-700" title="Show/Hide Password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="adminLoginModal" class="px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-800 text-xs font-bold">Cancel</button>
+          <button type="submit" id="adminLoginSubmitBtn" class="btn-primary px-5 py-2.5 rounded-2xl text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="log-in" class="w-4 h-4"></i> Sign In as Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    (() => {
+      const LOCAL_PREFS_KEY = 'it_studydesk_student_prefs_v1';
+      let activeSubjectFilter = 'all';
+      let activePreviewId = null;
+      let isAdmin = false;
+      let adminUsername = '';
+      let activePdfState = { noteId: null, pdfDoc: null, pageNum: 1, scale: 1.0, rendering: false, pendingPage: null };
+
+      const SUBJECTS = [
+        { id: 'c', name: 'C Programming', short: 'C Prog', icon: 'code-2', grad: 'from-indigo-500 to-violet-600', borderTop: 'border-t-indigo-500', lightBg: 'bg-indigo-50 border-indigo-200 text-indigo-800' },
+        { id: 'c_lab', name: 'C Programming Lab', short: 'C Lab', icon: 'terminal', grad: 'from-blue-600 to-indigo-600', borderTop: 'border-t-blue-600', lightBg: 'bg-blue-50 border-blue-200 text-blue-800' },
+        { id: 'la', name: 'Linear Algebra', short: 'Maths / LA', icon: 'sigma', grad: 'from-teal-500 to-emerald-600', borderTop: 'border-t-teal-500', lightBg: 'bg-teal-50 border-teal-200 text-teal-800' },
+        { id: 'phy', name: 'Engineering Physics', short: 'Physics', icon: 'atom', grad: 'from-sky-500 to-cyan-600', borderTop: 'border-t-sky-500', lightBg: 'bg-sky-50 border-sky-200 text-sky-800' },
+        { id: 'elec', name: 'Basic Electronics', short: 'Electronics', icon: 'cpu', grad: 'from-orange-500 to-rose-500', borderTop: 'border-t-rose-500', lightBg: 'bg-orange-50 border-orange-200 text-orange-800' },
+        { id: 'dti', name: 'Design Thinking & Innovation (DTI)', short: 'DTI', icon: 'lightbulb', grad: 'from-amber-500 to-orange-500', borderTop: 'border-t-amber-500', lightBg: 'bg-amber-50 border-amber-200 text-amber-800' },
+        { id: 'it_ws', name: 'Information Technology Workshop', short: 'IT Workshop', icon: 'monitor-cog', grad: 'from-emerald-500 to-teal-600', borderTop: 'border-t-emerald-500', lightBg: 'bg-emerald-50 border-emerald-200 text-emerald-800' },
+        { id: 'ai_lab', name: 'AI Tools Workshop & Lab', short: 'AI Tools Lab', icon: 'sparkles', grad: 'from-fuchsia-500 to-purple-600', borderTop: 'border-t-fuchsia-500', lightBg: 'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-800' },
+        { id: 'ews', name: 'EWS (Electronics Workshop)', short: 'EWS Workshop', icon: 'wrench', grad: 'from-rose-500 to-pink-600', borderTop: 'border-t-pink-500', lightBg: 'bg-rose-50 border-rose-200 text-rose-800' }
+      ];
+
+      let state = { notes: [], guides: [], labs: [], notices: [] };
+      let studentPrefs = { bookmarks: {}, guideChecks: {} };
+
+      function loadStudentPrefs() {
+        try {
+          const raw = localStorage.getItem(LOCAL_PREFS_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              studentPrefs = { bookmarks: p.bookmarks || {}, guideChecks: p.guideChecks || {} };
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveStudentPrefs() {
+        try { localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(studentPrefs)); } catch (e) {}
+      }
+
+      function todayISO() { return new Date().toISOString().slice(0, 10); }
+      function esc(str) { return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+      function getSubj(id) { return SUBJECTS.find((s) => s.id === id) || SUBJECTS[0]; }
+      function hasPdfFile(note) { return Boolean(note && note.pdfUrl); }
+      function isBookmarked(note) {
+        if (Object.prototype.hasOwnProperty.call(studentPrefs.bookmarks, note.id)) return Boolean(studentPrefs.bookmarks[note.id]);
+        return Boolean(note.bookmarked);
+      }
+      function isGuideItemDone(item) {
+        if (Object.prototype.hasOwnProperty.call(studentPrefs.guideChecks, item.id)) return Boolean(studentPrefs.guideChecks[item.id]);
+        return Boolean(item.done);
+      }
+      function parseStartPage(pagesStr) {
+        const m = String(pagesStr || '').match(/(\d+)/);
+        return m ? Math.max(1, parseInt(m[1], 10)) : 1;
+      }
+
+      function applyAdminUI() {
+        document.body.classList.toggle('is-admin', isAdmin);
+        const userEl = document.getElementById('sidebarAdminUser');
+        if (userEl) userEl.textContent = isAdmin ? `Admin: ${adminUsername}` : 'Admin Active';
+      }
+
+      function showToast(msg, type = 'success') {
+        const stack = document.getElementById('toastStack');
+        const bg = type === 'error' ? 'from-rose-500 to-orange-500' : type === 'info' ? 'from-indigo-600 to-violet-600' : 'from-emerald-500 to-teal-600';
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto rounded-2xl bg-gradient-to-r ${bg} text-white px-4 py-3 shadow-xl text-xs font-bold flex items-center gap-2 smooth-all`;
+        el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>${esc(msg)}</span>`;
+        stack.appendChild(el);
+        lucide.createIcons();
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 2800);
+      }
+
+      async function fetchHubData() {
+        try {
+          const res = await fetch('/api/hub', { credentials: 'include' });
+          if (!res.ok) throw new Error('Failed to load hub data');
+          const data = await res.json();
+          state = {
+            notes: Array.isArray(data.notes) ? data.notes : [],
+            guides: Array.isArray(data.guides) ? data.guides : [],
+            labs: Array.isArray(data.labs) ? data.labs : [],
+            notices: Array.isArray(data.notices) ? data.notices : []
+          };
+          isAdmin = Boolean(data.admin && data.admin.loggedIn);
+          adminUsername = (data.admin && data.admin.username) || '';
+          applyAdminUI();
+          renderAll();
+          if (window.location.pathname === '/admin' && !isAdmin) {
+            openAdminLoginModal();
+          }
+        } catch (err) {
+          showToast('Could not reach server. Please refresh.', 'error');
+        }
+      }
+
+      function openAdminLoginModal() {
+        document.getElementById('adminLoginForm').reset();
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('adminUsernameInput').focus(), 80);
+        lucide.createIcons();
+      }
+
+      async function handleAdminLogout() {
+        try {
+          await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        isAdmin = false;
+        adminUsername = '';
+        applyAdminUI();
+        renderAll();
+        showToast('Signed out of Admin Mode.', 'info');
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+        const t = document.getElementById('tab-' + tabId);
+        if (t) t.classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.mob-nav-btn').forEach((b) => {
+          const act = b.dataset.tab === tabId;
+          b.classList.toggle('bg-white/20', act);
+          b.classList.toggle('text-white', act);
+          b.classList.toggle('text-white/80', !act);
+        });
+        const meta = {
+          home: ['IT StudyDesk Hub', 'All notes, PDFs, lab records & study guides for your IT class'],
+          library: ['Notes & PDF Library', 'Search, filter, open PDFs, and bookmark class resources'],
+          guides: ['Study Guidance & Roadmaps', 'Interactive checklists to track your exam preparation'],
+          labs: ['Lab Records Hub', 'Keep C, Physics, Electronics, IT Workshop, AI Tools & DTI labs organized'],
+          notices: ['Notices & Study Schedule', 'Class announcements and balanced weekly study routine'],
+          saved: ['Saved Bookmarks', 'Your personal quick-access revision shelf']
+        };
+        const [title, sub] = meta[tabId] || meta.home;
+        document.getElementById('pageTitle').textContent = title;
+        document.getElementById('pageSubtitle').textContent = sub;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function calcProgress() {
+        const all = state.guides.flatMap((g) => g.items || []);
+        if (!all.length) return 0;
+        return Math.round((all.filter((i) => isGuideItemDone(i)).length / all.length) * 100);
+      }
+
+      function renderAll() {
+        const savedCount = state.notes.filter((n) => isBookmarked(n)).length;
+        const labsDone = state.labs.filter((l) => l.status === 'Done').length;
+        const pct = calcProgress();
+
+        document.getElementById('navNotesCount').textContent = state.notes.length;
+        document.getElementById('navSavedCount').textContent = savedCount;
+        document.getElementById('statNotes').textContent = state.notes.length;
+        document.getElementById('statProgress').textContent = pct + '%';
+        document.getElementById('statLabsDone').textContent = labsDone;
+        document.getElementById('statSaved').textContent = savedCount;
+        document.getElementById('guideOverallPct').textContent = pct + '%';
+
+        const opts = SUBJECTS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+        document.getElementById('noteSubjectInput').innerHTML = opts;
+        document.getElementById('labSubjectInput').innerHTML = opts;
+
+        document.getElementById('subjectCardsGrid').innerHTML = SUBJECTS.map((s) => {
+          const count = state.notes.filter((n) => n.subject === s.id).length;
+          return `
+            <button type="button" data-pick-subject="${s.id}" class="text-left rounded-3xl bg-gradient-to-br ${s.grad} text-white p-4 shadow-lg card-lift smooth-all relative overflow-hidden">
+              <div class="absolute -right-3 -bottom-3 w-16 h-16 rounded-full bg-white/15"></div>
+              <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center mb-3">
+                <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="font-extrabold text-sm leading-tight">${esc(s.name)}</div>
+              <div class="text-[11px] text-white/85 mt-1 font-medium">${count} resource${count === 1 ? '' : 's'}</div>
+            </button>
+          `;
+        }).join('');
+
+        const recentOrdered = [...state.notes].sort((a, b) => (hasPdfFile(b) ? 1 : 0) - (hasPdfFile(a) ? 1 : 0));
+        document.getElementById('homeRecentNotes').innerHTML = recentOrdered.slice(0, 4).map((n) => {
+          const s = getSubj(n.subject);
+          const pdfReady = hasPdfFile(n);
+          return `
+            <div ${pdfReady ? `data-open-pdf="${n.id}"` : `data-preview="${n.id}"`} class="cursor-pointer rounded-2xl p-3.5 bg-white/90 border border-indigo-100 hover:border-teal-300 flex items-center gap-3 smooth-all hover:shadow-md">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${s.grad} text-white flex items-center justify-center shrink-0">
+                <i data-lucide="${pdfReady ? 'file-text' : s.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold text-indigo-950 truncate">${esc(n.title)}</div>
+                <div class="text-[11px] text-indigo-600/85">${esc(s.short)} • ${esc(n.type)} • ${n.pages} pages</div>
+              </div>
+              ${pdfReady
+                ? `<span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-500 text-white text-[11px] font-extrabold shadow-sm shrink-0 flex items-center gap-1"><i data-lucide="file-text" class="w-3 h-3"></i> Open PDF</span>`
+                : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${s.lightBg} border shrink-0">${n.pages}p</span>`
+              }
+            </div>
+          `;
+        }).join('') || `<p class="text-xs text-indigo-500 text-center py-4">No notes yet.</p>`;
+
+        const tagColors = { Exam: 'bg-rose-100 text-rose-700', Lab: 'bg-amber-100 text-amber-800', Assignment: 'bg-indigo-100 text-indigo-700', Info: 'bg-emerald-100 text-emerald-700' };
+        document.getElementById('homeNoticesList').innerHTML = state.notices.slice(0, 3).map((nt) => `
+          <div class="rounded-2xl p-3.5 bg-gradient-to-r from-amber-50/70 to-rose-50/70 border border-amber-200/70">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${tagColors[nt.tag] || tagColors.Info}">${esc(nt.tag)}</span>
+              <span class="text-[10px] text-indigo-500 font-semibold">${esc(nt.date)}</span>
+            </div>
+            <div class="text-xs font-extrabold text-indigo-950">${esc(nt.title)}</div>
+            <div class="text-[11px] text-indigo-800/80 mt-0.5">${esc(nt.body)}</div>
+          </div>
+        `).join('');
+
+        renderLibrary();
+        renderGuides();
+        renderLabs();
+        renderNoticesFull();
+        renderSaved();
+        lucide.createIcons();
+      }
+
+      function renderNoteCard(n) {
+        const s = getSubj(n.subject);
+        const bm = isBookmarked(n);
+        const pdfReady = hasPdfFile(n);
+        return `
+          <div class="card-glass card-lift rounded-3xl p-5 flex flex-col gap-3 border-t-4 ${s.borderTop || 'border-t-indigo-500'}">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${s.lightBg} border">${esc(s.short)} • ${esc(n.unit)}</span>
+              <button type="button" data-bookmark="${n.id}" class="p-1.5 rounded-xl ${bm ? 'bg-amber-100 text-amber-600' : 'bg-indigo-50 text-indigo-300 hover:text-amber-500'} smooth-all" title="Bookmark">
+                <i data-lucide="bookmark" class="w-4 h-4 ${bm ? 'fill-amber-500' : ''}"></i>
+              </button>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-indigo-950 text-base leading-snug">${esc(n.title)}</h4>
+              <p class="text-xs text-indigo-700/80 mt-1.5 line-clamp-2">${esc(n.summary || 'Class resource ready for quick revision.')}</p>
+            </div>
+            <div class="flex items-center flex-wrap gap-2 text-[11px] font-semibold text-teal-700 mt-auto pt-1">
+              <span class="px-2 py-0.5 rounded-lg bg-teal-50 border border-teal-100">${esc(n.type)}</span>
+              <span>${n.pages} pages</span>
+              ${pdfReady ? `<span class="ml-auto px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[10px] font-extrabold flex items-center gap-1 shadow-sm"><i data-lucide="file-check-2" class="w-3 h-3"></i> PDF Live</span>` : (n.url ? `<span class="ml-auto text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i> Link</span>` : '')}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-indigo-100/80">
+              ${pdfReady
+                ? `<button type="button" data-open-pdf="${n.id}" class="flex-1 btn-primary px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Open PDF</button>
+                   <button type="button" data-preview="${n.id}" class="px-3 py-2 rounded-xl bg-indigo-100 text-indigo-900 hover:bg-indigo-200 text-xs font-bold smooth-all" title="Browse Details / Index">Index</button>
+                   <a href="${esc(n.pdfUrl)}?download=1" class="px-2.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-xs font-bold smooth-all inline-flex items-center" title="Download PDF"><i data-lucide="download" class="w-3.5 h-3.5"></i></a>`
+                : `<button type="button" data-preview="${n.id}" class="flex-1 btn-primary px-3 py-2 rounded-xl text-xs font-bold">Preview</button>
+                   ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-teal-100 text-teal-900 hover:bg-teal-200 text-xs font-bold smooth-all">Open</a>` : ''}`
+              }
+              <button type="button" data-del-note="${n.id}" class="admin-only px-2.5 py-2 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold smooth-all" title="Delete (Admin)"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLibrary() {
+        const chips = document.getElementById('subjectFilterChips');
+        chips.innerHTML = `<button type="button" data-subj-chip="all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold smooth-all ${activeSubjectFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200'}">All Subjects</button>` +
+          SUBJECTS.map((s) => `<button type="button" data-subj-chip="${s.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold smooth-all ${activeSubjectFilter === s.id ? `bg-gradient-to-r ${s.grad} text-white shadow` : `${s.lightBg} border`}">${esc(s.short)}</button>`).join('');
+
+        const q = (document.getElementById('noteSearch').value || '').toLowerCase().trim();
+        const typeF = document.getElementById('noteTypeFilter').value;
+        const filtered = state.notes.filter((n) => {
+          if (activeSubjectFilter !== 'all' && n.subject !== activeSubjectFilter) return false;
+          if (typeF !== 'all' && n.type !== typeF) return false;
+          if (!q) return true;
+          return `${n.title} ${n.summary} ${n.unit} ${n.type} ${getSubj(n.subject).name}`.toLowerCase().includes(q);
+        });
+        document.getElementById('notesGrid').innerHTML = filtered.map(renderNoteCard).join('') ||
+          `<div class="col-span-full card-glass rounded-3xl p-10 text-center text-indigo-700 font-semibold">No notes match this filter yet.</div>`;
+      }
+
+      function renderGuides() {
+        document.getElementById('studyGuidesGrid').innerHTML = state.guides.map((g) => {
+          const s = getSubj(g.subject);
+          const done = g.items.filter((i) => isGuideItemDone(i)).length;
+          const pct = g.items.length ? Math.round((done / g.items.length) * 100) : 0;
+          return `
+            <div class="card-glass rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br ${s.grad} text-white flex items-center justify-center"><i data-lucide="${s.icon}" class="w-5 h-5"></i></div>
+                  <div>
+                    <h3 class="font-extrabold text-indigo-950 text-base">${esc(g.title)}</h3>
+                    <div class="text-xs text-teal-700 font-semibold">${done} of ${g.items.length} topics done</div>
+                  </div>
+                </div>
+                <span class="text-base font-extrabold text-indigo-700">${pct}%</span>
+              </div>
+              <div class="h-2.5 w-full bg-indigo-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r ${s.grad} progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="space-y-2">
+                ${g.items.map((it) => {
+                  const checked = isGuideItemDone(it);
+                  return `
+                    <label class="flex items-center gap-3 p-2.5 rounded-2xl cursor-pointer smooth-all ${checked ? 'bg-emerald-50 border border-emerald-200' : 'bg-indigo-50/50 border border-indigo-100 hover:bg-indigo-50'}">
+                      <input type="checkbox" data-guide-item="${it.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-teal-600 rounded" />
+                      <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-emerald-800/80' : 'text-indigo-950'}">${esc(it.text)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLabs() {
+        const statusStyle = {
+          Done: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          'In Progress': 'bg-amber-100 text-amber-800 border-amber-200',
+          Pending: 'bg-rose-100 text-rose-800 border-rose-200'
+        };
+        document.getElementById('labsGrid').innerHTML = state.labs.map((l) => {
+          const s = getSubj(l.subject);
+          return `
+            <div class="card-glass rounded-3xl p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${s.lightBg} border mb-1.5">${esc(s.short)}</span>
+                <h4 class="font-extrabold text-indigo-950 text-sm">${esc(l.title)}</h4>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="guest-only text-xs font-bold px-3 py-1.5 rounded-xl border ${statusStyle[l.status] || statusStyle.Pending}">${esc(l.status)}</span>
+                <select data-lab-status="${l.id}" class="admin-only text-xs font-bold px-2.5 py-1.5 rounded-xl border ${statusStyle[l.status] || statusStyle.Pending} outline-none cursor-pointer">
+                  <option value="Pending" ${l.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="In Progress" ${l.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                  <option value="Done" ${l.status === 'Done' ? 'selected' : ''}>Done</option>
+                </select>
+                <button type="button" data-del-lab="${l.id}" class="admin-only p-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderNoticesFull() {
+        const tagColors = { Exam: 'bg-rose-100 text-rose-700', Lab: 'bg-amber-100 text-amber-800', Assignment: 'bg-indigo-100 text-indigo-700', Info: 'bg-emerald-100 text-emerald-700' };
+        document.getElementById('noticesFullList').innerHTML = state.notices.map((nt) => `
+          <div class="card-glass rounded-3xl p-4 sm:p-5 space-y-2 border-l-4 border-l-orange-500">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${tagColors[nt.tag] || tagColors.Info}">${esc(nt.tag)}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-indigo-600 font-semibold">${esc(nt.date)}</span>
+                <button type="button" data-del-notice="${nt.id}" class="admin-only text-rose-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <h4 class="font-extrabold text-indigo-950 text-base">${esc(nt.title)}</h4>
+            <p class="text-xs sm:text-sm text-indigo-800/85 leading-relaxed">${esc(nt.body)}</p>
+          </div>
+        `).join('') || `<p class="text-xs text-indigo-500 p-6 text-center card-glass rounded-3xl">No notices posted yet.</p>`;
+      }
+
+      function renderSaved() {
+        const saved = state.notes.filter((n) => isBookmarked(n));
+        document.getElementById('savedGrid').innerHTML = saved.map(renderNoteCard).join('') ||
+          `<div class="col-span-full card-glass rounded-3xl p-10 text-center text-indigo-700 font-semibold">No bookmarked notes yet. Tap the bookmark icon on any note in the library!</div>`;
+      }
+
+      function renderPreviewExperiments(note, query = '') {
+        const listEl = document.getElementById('previewExpList');
+        const countEl = document.getElementById('previewExpCount');
+        const exps = Array.isArray(note.experiments) ? note.experiments : [];
+        const q = query.trim().toLowerCase();
+        const filtered = q ? exps.filter((ex) => `${ex.no} ${ex.title} ${ex.tool} ${ex.skill} ${ex.aim} ${ex.highlights}`.toLowerCase().includes(q)) : exps;
+        countEl.textContent = `Showing ${filtered.length} of ${exps.length} experiments from ${note.fileName || note.title}`;
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="p-6 text-center text-xs font-semibold text-indigo-500 rounded-2xl bg-indigo-50/70">No experiments match "${esc(query)}".</div>`;
+          return;
+        }
+        listEl.innerHTML = filtered.map((ex) => `
+          <details class="group rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/40 via-white to-teal-50/40 overflow-hidden smooth-all open:shadow-md open:border-teal-300">
+            <summary class="list-none cursor-pointer p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${ex.no}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-extrabold text-indigo-950 leading-snug">${esc(ex.title)}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-[10px] font-bold">${esc(ex.tool)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">${esc(ex.pages)}</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-indigo-400 shrink-0 mt-1 transition-transform duration-300 group-open:rotate-180"></i>
+            </summary>
+            <div class="px-3.5 pb-3.5 pt-1 border-t border-indigo-100/80 space-y-2 text-xs text-indigo-900">
+              <div><span class="font-extrabold text-indigo-700">Aim:</span> ${esc(ex.aim)}</div>
+              <div class="p-2.5 rounded-xl bg-white/90 border border-teal-100 text-indigo-800 leading-relaxed"><span class="font-extrabold text-teal-700">Key Steps / Formulas:</span> ${esc(ex.highlights)}</div>
+              <div class="flex flex-wrap justify-end gap-2">
+                ${hasPdfFile(note) ? `<button type="button" data-open-pdf="${note.id}" data-pdf-page="${parseStartPage(ex.pages)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-500 text-white font-bold text-[11px] shadow-sm smooth-all">
+                  <i data-lucide="file-text" class="w-3 h-3"></i> Open ${esc(ex.pages)} in PDF
+                </button>` : ''}
+                <button type="button" data-copy-exp="${ex.no}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-[11px] smooth-all">
+                  <i data-lucide="copy" class="w-3 h-3"></i> Copy Experiment
+                </button>
+              </div>
+            </div>
+          </details>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      function openPreview(noteId) {
+        const n = state.notes.find((x) => x.id === noteId);
+        if (!n) return;
+        activePreviewId = n.id;
+        const s = getSubj(n.subject);
+        document.getElementById('previewHeader').className = `p-5 sm:p-6 text-white bg-gradient-to-r ${s.grad} shrink-0`;
+        document.getElementById('previewHeader').innerHTML = `<div class="flex items-start justify-between gap-3"><div><div class="text-xs font-bold uppercase tracking-wider opacity-90">${esc(s.name)} • ${esc(n.unit)}</div><h3 class="text-lg sm:text-xl font-extrabold mt-1 leading-snug">${esc(n.title)}</h3></div><button type="button" data-close="previewModal" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button></div>`;
+        document.getElementById('previewSummary').textContent = n.summary || 'No summary added yet.';
+        document.getElementById('previewMeta').innerHTML = `<span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold">${esc(n.type)}</span><span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-bold">${n.pages} pages</span><span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">Added ${esc(n.date)}</span>${n.fileName ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${esc(n.fileName)}</span>` : ''}`;
+        const manualSec = document.getElementById('previewManualSection');
+        const searchInput = document.getElementById('previewExpSearch');
+        if (Array.isArray(n.experiments) && n.experiments.length) {
+          manualSec.classList.remove('hidden');
+          searchInput.value = '';
+          renderPreviewExperiments(n, '');
+        } else {
+          manualSec.classList.add('hidden');
+        }
+        const pdfOpenBtn = document.getElementById('previewOpenPdfBtn');
+        const pdfDlBtn = document.getElementById('previewDownloadPdfBtn');
+        if (hasPdfFile(n)) {
+          pdfOpenBtn.classList.remove('hidden'); pdfOpenBtn.classList.add('inline-flex');
+          pdfDlBtn.classList.remove('hidden'); pdfDlBtn.classList.add('inline-flex');
+        } else {
+          pdfOpenBtn.classList.add('hidden'); pdfOpenBtn.classList.remove('inline-flex');
+          pdfDlBtn.classList.add('hidden'); pdfDlBtn.classList.remove('inline-flex');
+        }
+        const linkEl = document.getElementById('previewOpenLink');
+        if (n.url) { linkEl.href = n.url; linkEl.classList.remove('hidden'); linkEl.classList.add('inline-flex'); }
+        else { linkEl.classList.add('hidden'); linkEl.classList.remove('inline-flex'); }
+        document.getElementById('previewBookmarkBtn').textContent = isBookmarked(n) ? 'Remove Bookmark' : 'Bookmark';
+        document.getElementById('previewModal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      async function renderPdfPage(num) {
+        if (!activePdfState.pdfDoc) return;
+        const total = activePdfState.pdfDoc.numPages;
+        const target = Math.min(Math.max(1, num), total);
+        if (activePdfState.rendering) { activePdfState.pendingPage = target; return; }
+        activePdfState.rendering = true;
+        activePdfState.pageNum = target;
+        document.getElementById('pdfPageInput').value = target;
+        document.getElementById('pdfTotalPages').textContent = total;
+        document.getElementById('pdfZoomLabel').textContent = Math.round(activePdfState.scale * 100) + '%';
+
+        const loadingEl = document.getElementById('pdfLoadingState');
+        const canvas = document.getElementById('pdfRenderCanvas');
+        loadingEl.classList.remove('hidden');
+
+        try {
+          const page = await activePdfState.pdfDoc.getPage(target);
+          const containerW = Math.max(300, document.getElementById('pdfCanvasScroll').clientWidth - 40);
+          const baseViewport = page.getViewport({ scale: 1 });
+          const fitScale = Math.min(1.6, containerW / baseViewport.width);
+          const effectiveScale = fitScale * activePdfState.scale;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const viewport = page.getViewport({ scale: effectiveScale * dpr });
+
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = Math.floor(viewport.width / dpr) + 'px';
+          canvas.style.height = Math.floor(viewport.height / dpr) + 'px';
+
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          document.getElementById('pdfCanvasScroll').scrollTop = 0;
+        } catch (err) {
+          const n = state.notes.find((x) => x.id === activePdfState.noteId);
+          if (n && n.pdfUrl) {
+            canvas.classList.add('hidden');
+            const frame = document.getElementById('pdfFallbackFrame');
+            frame.src = `${n.pdfUrl}#page=${target}`;
+            frame.classList.remove('hidden');
+          }
+        } finally {
+          loadingEl.classList.add('hidden');
+          activePdfState.rendering = false;
+          if (activePdfState.pendingPage !== null) {
+            const next = activePdfState.pendingPage;
+            activePdfState.pendingPage = null;
+            renderPdfPage(next);
+          }
+        }
+      }
+
+      async function openPdfViewer(noteId, startPage = 1) {
+        const n = state.notes.find((x) => x.id === noteId);
+        if (!n || !n.pdfUrl) return showToast('PDF file not found.', 'error');
+        document.getElementById('previewModal').classList.add('hidden');
+        const s = getSubj(n.subject);
+        document.getElementById('pdfViewerHeader').className = `px-4 sm:px-5 py-3.5 text-white bg-gradient-to-r ${s.grad} flex flex-wrap items-center justify-between gap-2 shrink-0`;
+        document.getElementById('pdfViewerSubj').textContent = `${s.name} • ${n.pages} pages`;
+        document.getElementById('pdfViewerTitle').textContent = n.fileName || n.title;
+
+        activePdfState = { noteId, pdfDoc: null, pageNum: startPage, scale: 1.0, rendering: false, pendingPage: null };
+        const modal = document.getElementById('pdfViewerModal');
+        const canvas = document.getElementById('pdfRenderCanvas');
+        const frame = document.getElementById('pdfFallbackFrame');
+        const controls = document.getElementById('pdfControlsBar');
+        const loadingEl = document.getElementById('pdfLoadingState');
+
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+
+        if (window.pdfjsLib) {
+          try {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            frame.classList.add('hidden');
+            frame.src = 'about:blank';
+            canvas.classList.remove('hidden');
+            controls.classList.remove('hidden');
+            loadingEl.classList.remove('hidden');
+
+            const doc = await window.pdfjsLib.getDocument(n.pdfUrl).promise;
+            activePdfState.pdfDoc = doc;
+            document.getElementById('pdfPageInput').max = doc.numPages;
+            await renderPdfPage(startPage);
+            return;
+          } catch (e) {}
+        }
+
+        loadingEl.classList.add('hidden');
+        canvas.classList.add('hidden');
+        controls.classList.add('hidden');
+        frame.src = `${n.pdfUrl}#page=${startPage}`;
+        frame.classList.remove('hidden');
+      }
+
+      // Global Click Events
+      document.addEventListener('click', async (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) return switchTab(tabBtn.dataset.tab);
+
+        const gotoBtn = e.target.closest('[data-goto]');
+        if (gotoBtn) return switchTab(gotoBtn.dataset.goto);
+
+        const pickSubj = e.target.closest('[data-pick-subject]');
+        if (pickSubj) { activeSubjectFilter = pickSubj.dataset.pickSubject; switchTab('library'); renderLibrary(); lucide.createIcons(); return; }
+
+        const chip = e.target.closest('[data-subj-chip]');
+        if (chip) { activeSubjectFilter = chip.dataset.subjChip; renderLibrary(); lucide.createIcons(); return; }
+
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) { document.getElementById(closeBtn.dataset.close).classList.add('hidden'); return; }
+
+        const bmBtn = e.target.closest('[data-bookmark]');
+        if (bmBtn) {
+          const n = state.notes.find((x) => x.id === bmBtn.dataset.bookmark);
+          if (n) {
+            const next = !isBookmarked(n);
+            studentPrefs.bookmarks[n.id] = next;
+            saveStudentPrefs();
+            renderAll();
+            showToast(next ? 'Bookmarked!' : 'Removed from bookmarks', 'info');
+          }
+          return;
+        }
+
+        const openPdfBtn = e.target.closest('[data-open-pdf]');
+        if (openPdfBtn) {
+          const pg = openPdfBtn.dataset.pdfPage ? parseInt(openPdfBtn.dataset.pdfPage, 10) : 1;
+          return openPdfViewer(openPdfBtn.dataset.openPdf, pg);
+        }
+
+        const prevBtn = e.target.closest('[data-preview]');
+        if (prevBtn) return openPreview(prevBtn.dataset.preview);
+
+        const delNote = e.target.closest('[data-del-note]');
+        if (delNote && isAdmin) {
+          const res = await fetch(`/api/notes/${encodeURIComponent(delNote.dataset.delNote)}`, { method: 'DELETE', credentials: 'include' });
+          if (res.ok) { await fetchHubData(); showToast('Resource deleted from server.'); }
+          else showToast('Failed to delete resource.', 'error');
+          return;
+        }
+
+        const delLab = e.target.closest('[data-del-lab]');
+        if (delLab && isAdmin) {
+          const res = await fetch(`/api/labs/${encodeURIComponent(delLab.dataset.delLab)}`, { method: 'DELETE', credentials: 'include' });
+          if (res.ok) { await fetchHubData(); showToast('Lab item removed.'); }
+          else showToast('Failed to remove lab item.', 'error');
+          return;
+        }
+
+        const delNotice = e.target.closest('[data-del-notice]');
+        if (delNotice && isAdmin) {
+          const res = await fetch(`/api/notices/${encodeURIComponent(delNotice.dataset.delNotice)}`, { method: 'DELETE', credentials: 'include' });
+          if (res.ok) { await fetchHubData(); showToast('Notice deleted.'); }
+          else showToast('Failed to delete notice.', 'error');
+          return;
+        }
+
+        const copyExp = e.target.closest('[data-copy-exp]');
+        if (copyExp && activePreviewId) {
+          const n = state.notes.find((x) => x.id === activePreviewId);
+          const ex = n && Array.isArray(n.experiments) && n.experiments.find((item) => String(item.no) === String(copyExp.dataset.copyExp));
+          if (ex) {
+            const text = `Experiment ${ex.no}: ${ex.title} (${ex.pages})\nAim: ${ex.aim}\nTools: ${ex.tool}\nKey Steps / Formulas: ${ex.highlights}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(() => showToast(`Copied Experiment ${ex.no}!`)).catch(() => showToast(`Experiment ${ex.no} ready!`, 'info'));
+            }
+          }
+        }
+      });
+
+      document.addEventListener('change', async (e) => {
+        if (e.target.matches('[data-guide-item]')) {
+          studentPrefs.guideChecks[e.target.dataset.guideItem] = e.target.checked;
+          saveStudentPrefs();
+          renderAll();
+        }
+        if (e.target.matches('[data-lab-status]') && isAdmin) {
+          const status = e.target.value;
+          const res = await fetch(`/api/labs/${encodeURIComponent(e.target.dataset.labStatus)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ status })
+          });
+          if (res.ok) { await fetchHubData(); showToast(`Marked as ${status}`); }
+          else showToast('Could not update lab status.', 'error');
+        }
+      });
+
+      // Auth buttons & modal
+      document.getElementById('sidebarAdminLoginBtn').addEventListener('click', openAdminLoginModal);
+      document.getElementById('headerAdminLoginBtn').addEventListener('click', openAdminLoginModal);
+      document.getElementById('sidebarLogoutBtn').addEventListener('click', handleAdminLogout);
+      document.getElementById('headerLogoutBtn').addEventListener('click', handleAdminLogout);
+
+      document.getElementById('toggleAdminPwdBtn').addEventListener('click', () => {
+        const inp = document.getElementById('adminPasswordInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('adminLoginError');
+        errEl.classList.add('hidden');
+        const btn = document.getElementById('adminLoginSubmitBtn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              username: document.getElementById('adminUsernameInput').value.trim(),
+              password: document.getElementById('adminPasswordInput').value
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            errEl.textContent = data.error || 'Invalid credentials.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          isAdmin = true;
+          adminUsername = data.username || 'admin';
+          applyAdminUI();
+          document.getElementById('adminLoginModal').classList.add('hidden');
+          if (window.location.pathname === '/admin') {
+            window.history.replaceState({}, '', '/');
+          }
+          renderAll();
+          showToast(`Welcome, ${adminUsername}! Admin tools unlocked.`);
+        } catch {
+          errEl.textContent = 'Connection error. Please try again.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Search & Modals
+      document.getElementById('noteSearch').addEventListener('input', () => { renderLibrary(); lucide.createIcons(); });
+      document.getElementById('noteTypeFilter').addEventListener('change', () => { renderLibrary(); lucide.createIcons(); });
+      document.getElementById('previewExpSearch').addEventListener('input', (e) => {
+        if (!activePreviewId) return;
+        const n = state.notes.find((x) => x.id === activePreviewId);
+        if (n) renderPreviewExperiments(n, e.target.value);
+      });
+
+      document.getElementById('openAddNoteBtn').addEventListener('click', () => { document.getElementById('noteForm').reset(); document.getElementById('noteModal').classList.remove('hidden'); });
+      document.getElementById('openAddNoticeBtn').addEventListener('click', () => { document.getElementById('noticeForm').reset(); document.getElementById('noticeDateInput').value = todayISO(); document.getElementById('noticeModal').classList.remove('hidden'); });
+      document.getElementById('noticeTabAddBtn').addEventListener('click', () => { document.getElementById('noticeForm').reset(); document.getElementById('noticeDateInput').value = todayISO(); document.getElementById('noticeModal').classList.remove('hidden'); });
+      document.getElementById('addLabBtn').addEventListener('click', () => { document.getElementById('labForm').reset(); document.getElementById('labModal').classList.remove('hidden'); });
+
+      // Preview & PDF Viewer controls
+      document.getElementById('previewOpenPdfBtn').addEventListener('click', () => { if (activePreviewId) openPdfViewer(activePreviewId, 1); });
+      document.getElementById('previewDownloadPdfBtn').addEventListener('click', () => {
+        const n = state.notes.find((x) => x.id === activePreviewId);
+        if (n && n.pdfUrl) window.location.href = `${n.pdfUrl}?download=1`;
+      });
+      document.getElementById('previewBookmarkBtn').addEventListener('click', () => {
+        if (!activePreviewId) return;
+        const n = state.notes.find((x) => x.id === activePreviewId);
+        if (n) {
+          const next = !isBookmarked(n);
+          studentPrefs.bookmarks[n.id] = next;
+          saveStudentPrefs();
+          document.getElementById('previewBookmarkBtn').textContent = next ? 'Remove Bookmark' : 'Bookmark';
+          renderAll();
+          showToast(next ? 'Bookmarked!' : 'Removed from bookmarks', 'info');
+        }
+      });
+
+      document.getElementById('pdfPrevPage').addEventListener('click', () => { if (activePdfState.pdfDoc && activePdfState.pageNum > 1) renderPdfPage(activePdfState.pageNum - 1); });
+      document.getElementById('pdfNextPage').addEventListener('click', () => { if (activePdfState.pdfDoc && activePdfState.pageNum < activePdfState.pdfDoc.numPages) renderPdfPage(activePdfState.pageNum + 1); });
+      document.getElementById('pdfPageInput').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (!isNaN(v) && activePdfState.pdfDoc) renderPdfPage(v); });
+      document.getElementById('pdfZoomOut').addEventListener('click', () => { if (!activePdfState.pdfDoc) return; activePdfState.scale = Math.max(0.6, +(activePdfState.scale - 0.2).toFixed(2)); renderPdfPage(activePdfState.pageNum); });
+      document.getElementById('pdfZoomIn').addEventListener('click', () => { if (!activePdfState.pdfDoc) return; activePdfState.scale = Math.min(2.4, +(activePdfState.scale + 0.2).toFixed(2)); renderPdfPage(activePdfState.pageNum); });
+      document.getElementById('pdfDownloadBtn').addEventListener('click', () => {
+        const n = state.notes.find((x) => x.id === activePdfState.noteId);
+        if (n && n.pdfUrl) window.location.href = `${n.pdfUrl}?download=1`;
+      });
+      document.getElementById('pdfNewTabBtn').addEventListener('click', () => {
+        const n = state.notes.find((x) => x.id === activePdfState.noteId);
+        if (n && n.pdfUrl) window.open(n.pdfUrl, '_blank', 'noopener');
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('pdfViewerModal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') modal.classList.add('hidden');
+        else if (e.key === 'ArrowRight' && activePdfState.pdfDoc && activePdfState.pageNum < activePdfState.pdfDoc.numPages) renderPdfPage(activePdfState.pageNum + 1);
+        else if (e.key === 'ArrowLeft' && activePdfState.pdfDoc && activePdfState.pageNum > 1) renderPdfPage(activePdfState.pageNum - 1);
+      });
+
+      // Admin Forms (Real Server API)
+      document.getElementById('noteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin) return openAdminLoginModal();
+        const fd = new FormData();
+        fd.append('title', document.getElementById('noteTitleInput').value.trim());
+        fd.append('subject', document.getElementById('noteSubjectInput').value);
+        fd.append('type', document.getElementById('noteTypeInput').value);
+        fd.append('unit', document.getElementById('noteUnitInput').value.trim() || 'General');
+        fd.append('pages', document.getElementById('notePagesInput').value || '1');
+        fd.append('url', document.getElementById('noteUrlInput').value.trim());
+        fd.append('summary', document.getElementById('noteSummaryInput').value.trim());
+        const fileEl = document.getElementById('noteFileInput');
+        if (fileEl && fileEl.files && fileEl.files[0]) {
+          fd.append('pdf', fileEl.files[0]);
+        }
+        try {
+          const res = await fetch('/api/notes', { method: 'POST', credentials: 'include', body: fd });
+          const data = await res.json();
+          if (!res.ok) return showToast(data.error || 'Upload failed.', 'error');
+          document.getElementById('noteModal').classList.add('hidden');
+          await fetchHubData();
+          showToast('Uploaded & published to IT StudyDesk!');
+        } catch {
+          showToast('Network error while uploading.', 'error');
+        }
+      });
+
+      document.getElementById('noticeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin) return openAdminLoginModal();
+        const res = await fetch('/api/notices', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            title: document.getElementById('noticeTitleInput').value.trim(),
+            tag: document.getElementById('noticeTagInput').value,
+            date: document.getElementById('noticeDateInput').value || todayISO(),
+            body: document.getElementById('noticeBodyInput').value.trim()
+          })
+        });
+        if (res.ok) {
+          document.getElementById('noticeModal').classList.add('hidden');
+          await fetchHubData();
+          showToast('Class notice published!');
+        } else showToast('Could not publish notice.', 'error');
+      });
+
+      document.getElementById('labForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin) return openAdminLoginModal();
+        const res = await fetch('/api/labs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            title: document.getElementById('labTitleInput').value.trim(),
+            subject: document.getElementById('labSubjectInput').value,
+            status: document.getElementById('labStatusInput').value
+          })
+        });
+        if (res.ok) {
+          document.getElementById('labModal').classList.add('hidden');
+          await fetchHubData();
+          showToast('Lab experiment added!');
+        } else showToast('Could not add lab experiment.', 'error');
+      });
+
+      document.getElementById('exportHubBtn').addEventListener('click', () => {
+        if (!isAdmin) return openAdminLoginModal();
+        window.location.href = '/api/backup';
+      });
+
+      document.getElementById('importHubInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const p = JSON.parse(r.result);
+            const res = await fetch('/api/restore', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify(p)
+            });
+            if (!res.ok) throw new Error('restore failed');
+            await fetchHubData();
+            showToast('Server backup restored!');
+          } catch { showToast('Invalid backup file.', 'error'); }
+        };
+        r.readAsText(file); e.target.value = '';
+      });
+
+      loadStudentPrefs();
+      fetchHubData();
+    })();
+  </script>
+</body>
+</html>

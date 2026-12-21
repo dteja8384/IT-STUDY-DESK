@@ -1,0 +1,648 @@
+{
+  "notes": [
+    {
+      "id": "n1",
+      "subject": "c",
+      "title": "C Programming Basics & Control Loops",
+      "type": "Lecture Notes",
+      "unit": "Unit 1",
+      "pages": 18,
+      "url": "",
+      "bookmarked": true,
+      "date": "2026-12-18",
+      "summary": "Covers data types, operators, if-else, switch-case, for/while/do-while loops, and common CodeTantra lab mistakes to avoid.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n2",
+      "subject": "c",
+      "title": "Arrays, Strings & Functions Cheat Sheet",
+      "type": "Cheat Sheet",
+      "unit": "Unit 2",
+      "pages": 6,
+      "url": "",
+      "bookmarked": false,
+      "date": "2026-12-19",
+      "summary": "Quick syntax reference for 1D/2D arrays, string.h functions, recursion patterns, and call-by-value vs call-by-reference.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n3",
+      "subject": "la",
+      "title": "Matrices, Rank & Eigenvalues Guide",
+      "type": "PDF Manual",
+      "unit": "Unit 1–2",
+      "pages": 24,
+      "url": "",
+      "bookmarked": true,
+      "date": "2026-12-17",
+      "summary": "Step-by-step Gauss elimination, echelon form, Cayley-Hamilton theorem, and solved exam numericals.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n4",
+      "subject": "phy",
+      "title": "Engineering Physics Important Derivations",
+      "type": "Question Bank",
+      "unit": "All Units",
+      "pages": 15,
+      "url": "",
+      "bookmarked": false,
+      "date": "2026-12-16",
+      "summary": "Short-answer and long-answer derivation checklist for interference, diffraction, lasers, and fiber optics.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n5",
+      "subject": "elec",
+      "title": "PN Junction, Zener Diode & Rectifiers",
+      "type": "Lecture Notes",
+      "unit": "Unit 1",
+      "pages": 14,
+      "url": "",
+      "bookmarked": false,
+      "date": "2026-12-15",
+      "summary": "VI characteristics, half-wave vs full-wave bridge rectifiers, ripple factor formulas, and diagram tips.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n6",
+      "subject": "dti",
+      "title": "Design Thinking & Innovation (DTI) — 8-Experiment Portfolio",
+      "type": "Lab Record",
+      "unit": "Lab Manual",
+      "pages": 32,
+      "url": "",
+      "bookmarked": true,
+      "date": "2026-12-20",
+      "summary": "Complete DTI guide covering empathy mapping, ideation, ESP32 circuit wiring, Arduino IDE setup, and observation tables.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n8",
+      "subject": "ai_lab",
+      "title": "AI TOOLS LAB MANUAL.pdf — 20 Official Experiments",
+      "fileName": "AI TOOLS LAB MANUAL.pdf",
+      "type": "PDF Manual",
+      "unit": "Exp 1–20",
+      "pages": 41,
+      "url": "",
+      "bookmarked": true,
+      "uploaded": true,
+      "date": "2026-12-21",
+      "summary": "Uploaded official AI Tools & Applications Lab Manual (41 pages, 20 experiments): ChatGPT/Gemini/Claude setup, prompt engineering, AI auditing, Telugu/Hindi/Tamil localization, image/audio/video generation, coding copilots, SQL, web app scaffolding, RAG knowledge base, and AI ethics.",
+      "experiments": [
+        {
+          "no": 1,
+          "title": "Setting up AI Platforms — OpenAI, Gemini, Claude",
+          "pages": "pp. 2–3",
+          "tool": "ChatGPT, Gemini, Claude",
+          "skill": "AI ecosystem",
+          "aim": "Create and configure accounts on major AI platforms and understand their interfaces, settings, and conversation history.",
+          "highlights": "Compare ChatGPT, Google Gemini, and Anthropic Claude workspaces, model selectors, and prompt controls."
+        },
+        {
+          "no": 2,
+          "title": "Advanced Prompt Engineering & System Personas",
+          "pages": "pp. 4–5",
+          "tool": "LLMs (ChatGPT / Gemini)",
+          "skill": "Prompt design",
+          "aim": "Understand zero-shot, few-shot, structured, and persona-based prompting techniques.",
+          "highlights": "Compare raw zero-shot queries against few-shot examples (e.g., Milling → CNC machining) and role/system persona prompts."
+        },
+        {
+          "no": 3,
+          "title": "Document Synthesis and AI Auditing",
+          "pages": "pp. 6–7",
+          "tool": "ChatGPT / Claude / Gemini",
+          "skill": "Fact verification",
+          "aim": "Use AI to analyze a technical document, generate a structured summary, and detect hallucinations.",
+          "highlights": "Run an explicit AI audit prompt to flag unsupported statements and cross-check claims against the original PDF."
+        },
+        {
+          "no": 4,
+          "title": "Real-time Multi-Language Translation and Localization",
+          "pages": "pp. 8–9",
+          "tool": "LLMs",
+          "skill": "Localization",
+          "aim": "Translate technical content into Telugu, Hindi, and Tamil while verifying fidelity via back-translation.",
+          "highlights": "Preserve technical terms, adapt regional tone, and verify accuracy by translating outputs back into English."
+        },
+        {
+          "no": 5,
+          "title": "AI-Driven Presentation Design",
+          "pages": "pp. 10–11",
+          "tool": "Gamma / Tome",
+          "skill": "Slide generation",
+          "aim": "Generate a 10-slide engineering presentation from a structured topic outline.",
+          "highlights": "Structure covers title, fundamentals, architecture, case studies, advantages, challenges, and future scope."
+        },
+        {
+          "no": 6,
+          "title": "Text-to-Image Generation and Aspect Mechanics",
+          "pages": "pp. 12–13",
+          "tool": "DALL-E 3 / Midjourney / SD",
+          "skill": "Visual prompting",
+          "aim": "Generate images from text prompts and study the effect of aspect ratio, lighting, camera angle, and style.",
+          "highlights": "Test isometric engineering views across Square (1:1), Widescreen (16:9), and Portrait (9:16) aspect ratios."
+        },
+        {
+          "no": 7,
+          "title": "Audio Synthesis, Voice Cloning and AI Dubbing",
+          "pages": "pp. 14–15",
+          "tool": "ElevenLabs",
+          "skill": "Speech synthesis",
+          "aim": "Generate natural speech from text and evaluate AI-assisted voice cloning and dubbing.",
+          "highlights": "Review audio quality across pronunciation, clarity, pacing/speed, and naturalness."
+        },
+        {
+          "no": 8,
+          "title": "Generative Video Production",
+          "pages": "pp. 16–17",
+          "tool": "Runway / Pika",
+          "skill": "Text-to-video",
+          "aim": "Create short AI-generated video clips from textual scene descriptions.",
+          "highlights": "Evaluate generated clips for object consistency, smooth camera motion, lighting, and prompt adherence."
+        },
+        {
+          "no": 9,
+          "title": "Vector Asset Generation & Brand Identity Systems",
+          "pages": "pp. 18–19",
+          "tool": "Canva / Adobe Express",
+          "skill": "Brand design",
+          "aim": "Generate a cohesive AI-assisted brand identity with logo concepts, color palette, and typography.",
+          "highlights": "Create multiple logo concepts, select the strongest direction, and assemble a mini style guide."
+        },
+        {
+          "no": 10,
+          "title": "Multi-Modal Content Pipelines",
+          "pages": "pp. 20–21",
+          "tool": "Text + Image + Voice + Video",
+          "skill": "Media integration",
+          "aim": "Combine text, image, voice, and video AI tools into one end-to-end multimedia presentation.",
+          "highlights": "Pipeline: Script generation → Supporting visuals → Voiceover synthesis → Video clips → Final assembly."
+        },
+        {
+          "no": 11,
+          "title": "Setting up AI Coding Co-pilots",
+          "pages": "p. 22",
+          "tool": "GitHub Copilot / CodeWhisperer",
+          "skill": "IDE AI setup",
+          "aim": "Install and configure an AI coding assistant inside Visual Studio Code.",
+          "highlights": "Test inline completions, comment-to-code generation, and chat explanations inside VS Code."
+        },
+        {
+          "no": 12,
+          "title": "Automated Code Translation and Refactoring",
+          "pages": "pp. 23–24",
+          "tool": "LLMs / Copilot",
+          "skill": "Code migration",
+          "aim": "Convert legacy C/C++ programs into clean, idiomatic Python or Rust and refactor structure.",
+          "highlights": "Translate C input/sum logic into Python, verify identical outputs, and improve readability."
+        },
+        {
+          "no": 13,
+          "title": "Technical Script Debugging and Optimization",
+          "pages": "pp. 25–26",
+          "tool": "LLMs / Python",
+          "skill": "Debugging",
+          "aim": "Use AI to diagnose runtime errors (e.g., Python IndexError) and optimize time/space complexity.",
+          "highlights": "Fix off-by-one loop bounds on lists, inspect root-cause diagnosis, and verify corrected code."
+        },
+        {
+          "no": 14,
+          "title": "SQL Query Construction and Schema Design",
+          "pages": "pp. 27–28",
+          "tool": "MySQL / SQLite + AI",
+          "skill": "Database design",
+          "aim": "Generate relational schemas, sample rows, and SQL queries from natural-language specifications.",
+          "highlights": "Design Student, Department, and Course tables with primary/foreign keys and JOIN/GROUP BY queries."
+        },
+        {
+          "no": 15,
+          "title": "Scaffold Building for Simple Web Apps",
+          "pages": "pp. 29–30",
+          "tool": "HTML / CSS / JS + AI",
+          "skill": "Rapid prototyping",
+          "aim": "Rapidly scaffold a functional student attendance web app using AI-generated HTML, CSS, and JavaScript.",
+          "highlights": "Create index.html, style.css, and script.js, connect DOM events, and test locally in the browser."
+        },
+        {
+          "no": 16,
+          "title": "Dynamic Data Exploration & Visualization",
+          "pages": "pp. 31–32",
+          "tool": "CSV + AI Data Analysis",
+          "skill": "Data analytics",
+          "aim": "Examine student marks/attendance CSV data, compute descriptive statistics, and plot visual charts.",
+          "highlights": "Calculate mean, median, min, max, and standard deviation for numerical columns and interpret trends."
+        },
+        {
+          "no": 17,
+          "title": "Automated Literature Reviews",
+          "pages": "pp. 33–34",
+          "tool": "Consensus / Elicit / Perplexity",
+          "skill": "Academic research",
+          "aim": "Discover peer-reviewed papers, compare methodologies, and synthesize research gaps.",
+          "highlights": "Build a comparison matrix recording Paper, Year, Method, Dataset, Main Finding, and Limitation."
+        },
+        {
+          "no": 18,
+          "title": "No-Code Automation and Workflow Pipelines",
+          "pages": "pp. 35–36",
+          "tool": "Zapier / Make + Google Workspace",
+          "skill": "Workflow automation",
+          "aim": "Build an automated trigger-action pipeline transferring data between apps without writing code.",
+          "highlights": "Trigger on new Google Form response → append row to Google Sheets → send automated confirmation email."
+        },
+        {
+          "no": 19,
+          "title": "Building a Customized Knowledge Base (RAG)",
+          "pages": "pp. 37–38",
+          "tool": "RAG / Document QA",
+          "skill": "Retrieval QA",
+          "aim": "Create a grounded document QA system restricted to syllabus and lab manual PDFs.",
+          "highlights": "Test in-scope questions (learning outcomes) vs. out-of-scope questions (2030 World Cup) to verify strict grounding."
+        },
+        {
+          "no": 20,
+          "title": "AI Ethics, Deepfake Discovery & Compliance Auditing",
+          "pages": "pp. 39–40",
+          "tool": "Ethics Audit Framework",
+          "skill": "Responsible AI",
+          "aim": "Study bias, deepfakes, watermarking, and conduct a 7-point ethical compliance audit.",
+          "highlights": "Examine face manipulation and synthetic speech risks alongside transparency, privacy, and attribution checks."
+        }
+      ],
+      "pdfUrl": "/uploads/AI-TOOLS-LAB-MANUAL.pdf"
+    },
+    {
+      "id": "n7",
+      "subject": "it_ws",
+      "title": "IT Work Shop Record-1.pdf — KITS R23 Lab Manual (15 Exp)",
+      "fileName": "IT Work Shop Record-1.pdf",
+      "type": "Lab Record",
+      "unit": "R23 Exp 1–15",
+      "pages": 100,
+      "url": "",
+      "bookmarked": true,
+      "uploaded": true,
+      "date": "2026-12-21",
+      "summary": "Uploaded KKR & KSR Institute of Technology and Sciences (KITS Autonomous) R23 IT Workshop Lab Manual (100 pages, 15 experiments): PC peripherals, assembly/disassembly, Windows 10 USB install, VMware & Ubuntu Linux, Internet/TCP-IP, Search & Netiquette, Cyber Hygiene, MS-Word Mail Merge, Excel Marks Sheet & Charts, PPT Hyperlinks, and ChatGPT story creation.",
+      "experiments": [
+        {
+          "no": 1,
+          "title": "Identification of Peripherals of a PC, Laptop, Server & Smartphones",
+          "pages": "p. 11",
+          "tool": "PC Hardware / I/O Ports",
+          "skill": "Hardware basics",
+          "aim": "Identify internal components, block diagram, I/O devices, ports, main/cache/secondary memory, and networking interfaces.",
+          "highlights": "Covers CPU, motherboard, RAM, ROM, HDD/SSD, SMPS, USB/HDMI/Ethernet ports, and network speed basics."
+        },
+        {
+          "no": 2,
+          "title": "Assembling and Disassembling of a PC",
+          "pages": "p. 24",
+          "tool": "Cabinet, Motherboard, SMPS",
+          "skill": "PC assembly",
+          "aim": "Assemble and disassemble all internal PC components in proper ESD-safe sequence.",
+          "highlights": "Step-by-step mounting of SMPS, CPU & fan, RAM, motherboard, HDD/optical drive, cables, and safe disassembly order."
+        },
+        {
+          "no": 3,
+          "title": "Installation of Windows Operating System (Windows 10 from USB)",
+          "pages": "p. 31",
+          "tool": "Bootable USB / BIOS",
+          "skill": "OS installation",
+          "aim": "Create a bootable USB drive and perform a clean Windows 10 installation with partitioning.",
+          "highlights": "Configure BIOS boot order, format/create partitions, complete Windows setup, and verify device drivers."
+        },
+        {
+          "no": 4,
+          "title": "Installation of VMware Workstation",
+          "pages": "p. 39",
+          "tool": "VMware Workstation 15.5 Pro",
+          "skill": "Virtualization",
+          "aim": "Install VMware Workstation, configure new/existing Virtual Machines, and export portable VM packages.",
+          "highlights": "Verify 64-bit host OS, run installer wizard, allocate virtual CPU/RAM/disk, and manage VM snapshots."
+        },
+        {
+          "no": 5,
+          "title": "Installation of BOSS Linux / Ubuntu Linux in VMware",
+          "pages": "pp. 50–51",
+          "tool": "Ubuntu / BOSS Linux ISO",
+          "skill": "Linux setup",
+          "aim": "Install and configure Ubuntu / BOSS Linux inside VMware Workstation.",
+          "highlights": "Download Ubuntu ISO, create New Virtual Machine in VMware, configure user credentials, and boot Linux desktop."
+        },
+        {
+          "no": 6,
+          "title": "Basics of an Internet",
+          "pages": "pp. 58–59",
+          "tool": "TCP/IP, DNS, Topologies",
+          "skill": "Networking",
+          "aim": "Understand Internet architecture, protocols, network types, and addressing.",
+          "highlights": "Covers ARPANET, TCP/IP, WWW, URL, HTTP, FTP, LAN/MAN/WAN, network topologies, IPv4/IPv6, and DNS."
+        },
+        {
+          "no": 7,
+          "title": "How to Use Search Engines & Netiquette",
+          "pages": "pp. 67–68",
+          "tool": "Web Search / Online Ethics",
+          "skill": "Information literacy",
+          "aim": "Use keyword queries effectively on search engines and practice proper online etiquette (Netiquette).",
+          "highlights": "Search operators, evaluating web sources, respectful digital communication, and online ethics rules."
+        },
+        {
+          "no": 8,
+          "title": "Demonstration of Cyber Hygiene & MS-Word Intro",
+          "pages": "pp. 70–81",
+          "tool": "Cybersecurity / MS-Word",
+          "skill": "Cyber safety",
+          "aim": "Demonstrate cyber hygiene best practices, antivirus/firewall protection, and MS-Word shortcut keys.",
+          "highlights": "Password hygiene, phishing awareness, system updates, plus complete MS-Word keyboard shortcut reference."
+        },
+        {
+          "no": 9,
+          "title": "Creating a Newsletter / Business Letter in MS-Word",
+          "pages": "pp. 81–85",
+          "tool": "Microsoft Word",
+          "skill": "Document formatting",
+          "aim": "Design a formatted newsletter and formal business letter in MS-Word.",
+          "highlights": "Columns, drop caps, borders, headers/footers, formal letter layout (salutation, 3-paragraph body, closing)."
+        },
+        {
+          "no": 10,
+          "title": "Creating a Mail Merge in MS-Word",
+          "pages": "pp. 86–89",
+          "tool": "MS-Word Mailings",
+          "skill": "Mail automation",
+          "aim": "Generate personalized bulk letters/certificates by linking a recipient data source with a Word template.",
+          "highlights": "Select recipients list, insert merge fields, preview results, and complete merge to print or individual documents."
+        },
+        {
+          "no": 11,
+          "title": "Creating a Student's Marks Sheet in MS-Excel",
+          "pages": "pp. 89–91",
+          "tool": "Microsoft Excel",
+          "skill": "Spreadsheet formulas",
+          "aim": "Prepare a student marks sheet with automated totals, percentage, grade, and pass/fail result formulas.",
+          "highlights": "Percentage: =(I2/600)*100 | Grade: =IF(J2>80,\"A\",IF(AND(J2<=80,J2>70),\"B\",IF(AND(J2<=70,J2>60),\"C\",IF(AND(J2<=60,J2>=40),\"D\",\"F\")))) | Result: =IF(AND(C2>=35,D2>=35,E2>=35,F2>=35,G2>=35,H2>=35),\"P\",\"F\")"
+        },
+        {
+          "no": 12,
+          "title": "Demonstration of Charts in MS-Excel",
+          "pages": "pp. 91–92",
+          "tool": "MS-Excel Charts",
+          "skill": "Data visualization",
+          "aim": "Visualize student marks and tabular datasets using bar, column, pie, and line charts in MS-Excel.",
+          "highlights": "Select data ranges, insert chart types, format axis titles, legends, and data labels."
+        },
+        {
+          "no": 13,
+          "title": "Creating a PowerPoint Presentation",
+          "pages": "pp. 93–95",
+          "tool": "Microsoft PowerPoint",
+          "skill": "Slide design",
+          "aim": "Create a 6-slide presentation using layouts, text formatting, bullets, and numbering.",
+          "highlights": "6 slides: 1) Title, 2) Contents, 3) Personal Details, 4) Address, 5) Hobbies & Friends, 6) Educational Details."
+        },
+        {
+          "no": 14,
+          "title": "Demonstration of Hyperlinks on PPT",
+          "pages": "pp. 96–97",
+          "tool": "PowerPoint Hyperlinks",
+          "skill": "Interactive slides",
+          "aim": "Insert and test web links, internal slide jumps, document links, and email links inside PowerPoint.",
+          "highlights": "Link text/objects to external URLs, specific slides in the same deck, or new email actions."
+        },
+        {
+          "no": 15,
+          "title": "Creating a Story by Using AI Tools like ChatGPT",
+          "pages": "pp. 98–100",
+          "tool": "ChatGPT / AI Tools",
+          "skill": "AI content creation",
+          "aim": "Understand how ChatGPT works and use prompt-based AI generation to craft and refine a creative story.",
+          "highlights": "Explore NLP text generation, grammar/style refinement, and iterative prompting for storytelling."
+        }
+      ],
+      "pdfUrl": "/uploads/IT-Work-Shop-Record-1.pdf"
+    },
+    {
+      "id": "n9",
+      "subject": "ews",
+      "title": "EWS (Electronics Workshop) — Components, Soldering & PCB",
+      "type": "Lab Record",
+      "unit": "Workshop",
+      "pages": 18,
+      "url": "",
+      "bookmarked": false,
+      "date": "2026-12-21",
+      "summary": "Resistor color codes, multimeter testing, breadboard circuits, soldering safety, and basic PCB assembly.",
+      "pdfUrl": ""
+    },
+    {
+      "id": "n10",
+      "subject": "c_lab",
+      "title": "C Programming Lab — CodeTantra Programs & Output Record",
+      "type": "Lab Record",
+      "unit": "Week 1–10",
+      "pages": 28,
+      "url": "",
+      "bookmarked": true,
+      "date": "2026-12-21",
+      "summary": "Compiled C lab programs for loops, arrays, strings, functions, pointers, structures, and file I/O.",
+      "pdfUrl": ""
+    }
+  ],
+  "guides": [
+    {
+      "id": "g1",
+      "subject": "c",
+      "title": "C Programming Exam Roadmap",
+      "items": [
+        {
+          "id": "g1_1",
+          "text": "Master printf/scanf, operators & loops",
+          "done": true
+        },
+        {
+          "id": "g1_2",
+          "text": "Solve 15 CodeTantra pattern & array programs",
+          "done": false
+        },
+        {
+          "id": "g1_3",
+          "text": "Revise strings, recursion & pointers basics",
+          "done": false
+        },
+        {
+          "id": "g1_4",
+          "text": "Practice structs & file handling questions",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "subject": "la",
+      "title": "Linear Algebra Prep Checklist",
+      "items": [
+        {
+          "id": "g2_1",
+          "text": "Practice finding rank via row echelon form",
+          "done": true
+        },
+        {
+          "id": "g2_2",
+          "text": "Solve system of linear equations (Ax = b)",
+          "done": true
+        },
+        {
+          "id": "g2_3",
+          "text": "Eigenvalues, eigenvectors & diagonalization",
+          "done": false
+        },
+        {
+          "id": "g2_4",
+          "text": "Cayley-Hamilton theorem numericals",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "subject": "phy",
+      "title": "Physics High-Score Plan",
+      "items": [
+        {
+          "id": "g3_1",
+          "text": "Write neat labeled diagrams for each derivation",
+          "done": false
+        },
+        {
+          "id": "g3_2",
+          "text": "Memorize key constants & laser/fiber formulas",
+          "done": false
+        },
+        {
+          "id": "g3_3",
+          "text": "Solve previous mid-term numerical problems",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "subject": "dti",
+      "title": "DTI & Electronics Lab Readiness",
+      "items": [
+        {
+          "id": "g4_1",
+          "text": "Verify ESP32 board driver & COM port setup",
+          "done": true
+        },
+        {
+          "id": "g4_2",
+          "text": "Finish wiring diagrams & code screenshots",
+          "done": false
+        },
+        {
+          "id": "g4_3",
+          "text": "Print & tape-bind complete lab record",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "l1",
+      "subject": "dti",
+      "title": "DTI Exp 1–4: Design Empathy & Ideation",
+      "status": "Done"
+    },
+    {
+      "id": "l2",
+      "subject": "dti",
+      "title": "DTI Exp 5–8: ESP32 Prototype & Testing",
+      "status": "In Progress"
+    },
+    {
+      "id": "l3",
+      "subject": "c_lab",
+      "title": "C Lab: Loops, Arrays & Functions (CodeTantra)",
+      "status": "In Progress"
+    },
+    {
+      "id": "l4",
+      "subject": "it_ws",
+      "title": "IT Workshop Exp 1–5: PC Peripherals, Assembly, Windows 10, VMware & Ubuntu Linux",
+      "status": "In Progress"
+    },
+    {
+      "id": "l4_b",
+      "subject": "it_ws",
+      "title": "IT Workshop Exp 6–10: Internet Basics, Search & Netiquette, Cyber Hygiene, Word & Mail Merge",
+      "status": "Pending"
+    },
+    {
+      "id": "l4_c",
+      "subject": "it_ws",
+      "title": "IT Workshop Exp 11–15: Excel Marks Sheet, Charts, PPT Hyperlinks & ChatGPT Story",
+      "status": "Pending"
+    },
+    {
+      "id": "l5",
+      "subject": "ai_lab",
+      "title": "AI Tools Lab Exp 1–10: AI Platforms, Prompting, Auditing, Localization & Media Pipelines",
+      "status": "In Progress"
+    },
+    {
+      "id": "l5_b",
+      "subject": "ai_lab",
+      "title": "AI Tools Lab Exp 11–20: Copilots, Refactoring, SQL, Web App, RAG & AI Ethics Audit",
+      "status": "Pending"
+    },
+    {
+      "id": "l6",
+      "subject": "ews",
+      "title": "EWS Workshop: Multimeter, Soldering & Breadboard Circuit",
+      "status": "Pending"
+    },
+    {
+      "id": "l7",
+      "subject": "phy",
+      "title": "Physics Lab: Optics & Laser Readings",
+      "status": "Pending"
+    },
+    {
+      "id": "l8",
+      "subject": "elec",
+      "title": "Electronics Lab: Diode & Rectifier Kit",
+      "status": "Pending"
+    }
+  ],
+  "notices": [
+    {
+      "id": "nt1",
+      "tag": "Info",
+      "title": "Welcome to IT StudyDesk!",
+      "date": "2026-12-21",
+      "body": "Add your real Google Drive PDF links using \"+ Add Note / PDF\" so everyone in your IT class can access them quickly."
+    },
+    {
+      "id": "nt2",
+      "tag": "Lab",
+      "title": "DTI ESP32 Record Check",
+      "date": "2026-12-24",
+      "body": "Keep all 8 experiments printed and neatly arranged before lab verification."
+    },
+    {
+      "id": "nt3",
+      "tag": "Exam",
+      "title": "Mid-Term Revision Push",
+      "date": "2026-12-28",
+      "body": "Start with Linear Algebra Unit 1–2 and C Programming arrays before moving to derivations."
+    }
+  ]
+}
