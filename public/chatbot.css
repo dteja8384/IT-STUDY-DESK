@@ -1,4 +1,4 @@
-/* IT Study Desk — Gemini AI Tutor */
+/* IT Study Desk — Siri AI Tutor with voice chat */
 #itd-chat-launcher {
   position: fixed; right: 24px; bottom: 24px; z-index: 9998;
   display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px;
@@ -50,4 +50,13 @@
 @media (max-width: 520px) {
   #itd-chat-launcher { right:14px;bottom:14px;padding:12px 15px; }
   #itd-chat-panel { right:8px;bottom:72px;width:calc(100vw - 16px);height:min(72dvh,620px);border-radius:18px; }
+}
+
+.itd-chat-tool-actions { display:flex;align-items:center;gap:5px; }
+.itd-chat-voice { border:1px solid #c7d2fe;border-radius:999px;padding:6px 9px;background:#eef2ff;color:#4338ca;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap; }
+.itd-chat-voice:hover { background:#e0e7ff; }
+.itd-chat-voice.is-listening { background:#dcfce7;border-color:#86efac;color:#166534; }
+@media (max-width: 390px) {
+  .itd-chat-tools { align-items:flex-start;gap:6px;flex-direction:column; }
+  .itd-chat-tool-actions { width:100%;justify-content:space-between; }
 }
