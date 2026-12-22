@@ -60,3 +60,19 @@
   .itd-chat-tools { align-items:flex-start;gap:6px;flex-direction:column; }
   .itd-chat-tool-actions { width:100%;justify-content:space-between; }
 }
+
+
+/* Camera and photo question controls */
+.itd-chat-media { width:36px;height:40px;flex:none;border:1px solid #c7d2fe;border-radius:12px;background:#eef2ff;color:#4338ca;cursor:pointer;font-size:17px; }
+.itd-chat-media:hover { background:#e0e7ff; }
+.itd-image-preview { position:relative;padding:8px 14px;background:#fff;border-top:1px solid #eef2ff; }
+.itd-image-preview[hidden], .itd-camera-modal[hidden] { display:none; }
+.itd-image-preview img { display:block;max-width:110px;max-height:90px;object-fit:contain;border-radius:10px;border:1px solid #c7d2fe; }
+#itd-remove-image { position:absolute;top:2px;left:112px;border:0;border-radius:50%;width:24px;height:24px;background:#1e1b4b;color:white;cursor:pointer; }
+.itd-chat-sent-image { display:block;max-width:75%;max-height:190px;object-fit:contain;border-radius:13px;margin:0 0 7px; }
+.itd-camera-modal { position:absolute;inset:0;z-index:5;background:rgba(15,23,42,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px; }
+.itd-camera-modal video { width:100%;max-height:75%;object-fit:contain;border-radius:12px;background:#000; }
+.itd-camera-modal div { display:flex;gap:12px; }
+.itd-camera-modal button { border:0;border-radius:999px;padding:11px 18px;background:#fff;color:#312e81;font-weight:700;cursor:pointer; }
+#itd-camera-capture { background:#4f46e5;color:#fff; }
+@media(max-width:520px) { .itd-chat-compose { gap:5px;padding:9px; } .itd-chat-media { width:33px; } }
