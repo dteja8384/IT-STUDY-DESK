@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://it-study-desk1.onrender.com/</loc>
-  </url>
+  <url><loc>https://it-study-desk1.onrender.com/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/c-programming-basics.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/linear-algebra-matrices.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/engineering-physics.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/basic-electronics-diodes.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/design-thinking.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/ai-tools-lab-manual.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/resources/it-workshop-lab-manual.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/pdfs/AI%20TOOLS%20LAB%20MANUAL.pdf</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://it-study-desk1.onrender.com/pdfs/IT%20Work%20Shop%20Record-1.pdf</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
