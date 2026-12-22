@@ -95,7 +95,24 @@ function readStore() {
     return initial;
   }
   try {
-    return JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
+    const store = JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
+    // Apply Render-provided admin credentials once, even when a persistent store
+    // already exists. The version marker prevents later restarts from overwriting
+    // credentials changed through the admin settings page.
+    const credentialVersion = process.env.ADMIN_CREDENTIALS_VERSION;
+    if (
+      credentialVersion &&
+      process.env.ADMIN_USERNAME &&
+      process.env.ADMIN_PASSWORD &&
+      store.adminCredentialsVersion !== credentialVersion
+    ) {
+      store.admin = store.admin || {};
+      store.admin.username = process.env.ADMIN_USERNAME.trim();
+      store.admin.passwordHash = hashPassword(process.env.ADMIN_PASSWORD);
+      store.adminCredentialsVersion = credentialVersion;
+      writeStore(store);
+    }
+    return store;
   } catch (e) {
     console.error('Store parse error, re-initializing:', e.message);
     const initial = createDefaultStore();
