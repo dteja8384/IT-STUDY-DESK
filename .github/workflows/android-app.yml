@@ -1,0 +1,76 @@
+name: Build Android App
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/android-app.yml"
+      - "android/README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Create Capacitor Android wrapper
+        run: |
+          mkdir android-build
+          cd android-build
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          mkdir www
+          echo '<!doctype html><html><head><meta charset="utf-8"></head><body>IT Study Desk</body></html>' > www/index.html
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.itstudydesk.app",
+            "appName": "IT Study Desk",
+            "webDir": "www",
+            "server": {
+              "url": "https://it-study-desk1.onrender.com",
+              "cleartext": false,
+              "allowNavigation": ["it-study-desk1.onrender.com"]
+            }
+          }
+          EOF
+          npx cap add android
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
+          permissions = '''<uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-feature android:name="android.hardware.camera" android:required="false" />
+              <uses-feature android:name="android.hardware.microphone" android:required="false" />'''
+          s = s.replace(marker, marker + "\n    " + permissions)
+          p.write_text(s)
+          PY
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android-build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: it-study-desk-android-debug
+          path: android-build/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
