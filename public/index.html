@@ -10,6 +10,10 @@
   <meta name="theme-color" content="#312e81" />
   <link rel="canonical" href="https://it-study-desk1.onrender.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="IT Study Desk" />
   <meta name="keywords" content="IT Study Desk, B.Tech IT notes, engineering study materials, KITS IT, computer science notes, lab records, question banks, PDF notes, study guides" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="IT Study Desk" />
@@ -2248,5 +2252,6 @@
     })();
   </script>
   <script src="/chatbot.js" defer></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
 </body>
 </html>
