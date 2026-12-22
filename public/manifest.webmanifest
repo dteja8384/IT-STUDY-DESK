@@ -1,0 +1,18 @@
+{
+  "name": "IT Study Desk",
+  "short_name": "IT StudyDesk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#312e81",
+  "description": "B.Tech IT study materials and Siri AI Tutor",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
