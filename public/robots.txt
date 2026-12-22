@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://it-study-desk1.onrender.com/sitemap.xml
