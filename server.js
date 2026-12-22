@@ -13,7 +13,7 @@ const BUILTIN_UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
-const SEED_PATH = path.join(__dirname, 'data', 'seed.json');
+const SEED_PATH = path.join(__dirname, 'seed.json');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
