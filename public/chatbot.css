@@ -1,0 +1,53 @@
+/* IT Study Desk — Gemini AI Tutor */
+#itd-chat-launcher {
+  position: fixed; right: 24px; bottom: 24px; z-index: 9998;
+  display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px;
+  padding: 13px 19px; color: #fff; cursor: pointer; font: 700 14px Inter, sans-serif;
+  background: linear-gradient(135deg,#4f46e5,#0d9488);
+  box-shadow: 0 12px 34px rgba(49,46,129,.28); transition: transform .2s, box-shadow .2s;
+}
+#itd-chat-launcher:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(49,46,129,.34); }
+#itd-chat-launcher .itd-bot-icon { font-size: 20px; }
+#itd-chat-panel {
+  position: fixed; right: 24px; bottom: 88px; z-index: 9999;
+  width: min(410px, calc(100vw - 28px)); height: min(620px, calc(100dvh - 115px));
+  display: none; flex-direction: column; overflow: hidden; border-radius: 22px;
+  background: #fff; border: 1px solid #e0e7ff; box-shadow: 0 24px 70px rgba(30,27,75,.25);
+  font-family: Inter, system-ui, sans-serif; color: #1e1b4b;
+}
+#itd-chat-panel.itd-open { display: flex; animation: itd-chat-in .2s ease-out; }
+@keyframes itd-chat-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.itd-chat-header { display:flex; align-items:center; gap:11px; padding:15px 16px; color:#fff;
+  background:linear-gradient(110deg,#312e81,#4f46e5 55%,#0f766e); }
+.itd-chat-avatar { width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.18);font-size:20px; }
+.itd-chat-heading { flex:1; min-width:0; }
+.itd-chat-heading strong { display:block;font-size:14px;letter-spacing:.1px; }
+.itd-chat-heading span { display:block;margin-top:3px;font-size:11px;opacity:.82; }
+.itd-chat-icon-btn { width:34px;height:34px;border:0;border-radius:10px;color:#fff;background:rgba(255,255,255,.14);cursor:pointer;font-size:18px; }
+.itd-chat-icon-btn:hover { background:rgba(255,255,255,.25); }
+.itd-chat-tools { display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-bottom:1px solid #eef2ff;background:#fafaff; }
+.itd-chat-tools span { font-size:11px;color:#64748b; }
+.itd-chat-new { border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:12px;cursor:pointer;padding:6px 8px; }
+.itd-chat-messages { flex:1;overflow-y:auto;padding:16px 13px 12px;background:linear-gradient(180deg,#fafaff,#fff 35%); }
+.itd-chat-message { display:flex;flex-direction:column;align-items:flex-start;margin:0 0 13px; }
+.itd-chat-message.itd-user { align-items:flex-end; }
+.itd-chat-bubble { max-width:89%;padding:11px 13px;border-radius:15px 15px 15px 5px;background:#eef2ff;color:#27245e;
+  font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere; }
+.itd-chat-message.itd-user .itd-chat-bubble { color:#fff;background:linear-gradient(135deg,#4f46e5,#0d9488);border-radius:15px 15px 5px 15px; }
+.itd-chat-label { margin:0 0 5px 3px;color:#64748b;font-size:10px;font-weight:700; }
+.itd-chat-message.itd-user .itd-chat-label { margin:0 3px 5px 0; }
+.itd-chat-suggestions { display:flex;flex-wrap:wrap;gap:7px;padding:0 13px 12px;background:#fff; }
+.itd-chat-suggestion { border:1px solid #c7d2fe;border-radius:999px;padding:7px 10px;background:#fff;color:#4338ca;font-size:11px;cursor:pointer; }
+.itd-chat-suggestion:hover { background:#eef2ff; }
+.itd-chat-compose { display:flex;align-items:flex-end;gap:8px;padding:11px 12px 13px;border-top:1px solid #eef2ff;background:#fff; }
+#itd-chat-input { flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #c7d2fe;border-radius:14px;padding:11px 12px;outline:none;
+  color:#1e1b4b;font:13px Inter, sans-serif;line-height:1.4;background:#fafaff; }
+#itd-chat-input:focus { border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+#itd-chat-send { width:42px;height:42px;flex:none;border:0;border-radius:13px;background:#4f46e5;color:#fff;cursor:pointer;font-size:18px; }
+#itd-chat-send:disabled { opacity:.45;cursor:not-allowed; }
+.itd-chat-footnote { padding:0 13px 9px;text-align:center;color:#94a3b8;font-size:9px;background:#fff; }
+.itd-chat-typing { color:#64748b;font-size:12px;font-style:italic;padding:4px 2px 10px; }
+@media (max-width: 520px) {
+  #itd-chat-launcher { right:14px;bottom:14px;padding:12px 15px; }
+  #itd-chat-panel { right:8px;bottom:72px;width:calc(100vw - 16px);height:min(72dvh,620px);border-radius:18px; }
+}
