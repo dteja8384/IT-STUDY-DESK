@@ -19,7 +19,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 fs.mkdirSync(BUILTIN_UPLOADS_DIR, { recursive: true });
 
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '12mb' }));
 
 // Serve built-in PDFs and dynamically uploaded PDFs under /uploads
 app.use('/uploads', express.static(UPLOADS_DIR));
@@ -372,8 +372,19 @@ app.post('/api/chat', async (req, res) => {
   const messages = Array.isArray(req.body?.messages) ? req.body.messages.slice(-10) : [];
   const validMessages = messages
     .filter((item) => item && ['user', 'model'].includes(item.role) && typeof item.text === 'string')
-    .map((item) => ({ role: item.role, parts: [{ text: item.text.trim().slice(0, 4000) }] }))
-    .filter((item) => item.parts[0].text);
+    .map((item) => {
+      const parts = [];
+      const text = item.text.trim().slice(0, 4000);
+      if (text) parts.push({ text });
+      if (item.role === 'user' && item.image && typeof item.image.data === 'string' &&
+          typeof item.image.mimeType === 'string' &&
+          /^image\/(jpeg|png|webp)$/.test(item.image.mimeType) &&
+          item.image.data.length <= 7_000_000) {
+        parts.push({ inlineData: { mimeType: item.image.mimeType, data: item.image.data } });
+      }
+      return { role: item.role, parts };
+    })
+    .filter((item) => item.parts.length);
 
   if (!validMessages.length || validMessages[validMessages.length - 1].role !== 'user') {
     return res.status(400).json({ error: 'Please enter a question to get started.' });
@@ -393,8 +404,11 @@ app.post('/api/chat', async (req, res) => {
     const siteContext = JSON.stringify(websiteMaterials).slice(0, 12000);
     const systemInstruction = [
       'You are the friendly AI Tutor inside IT Study Desk, a student resource website for B.Tech Information Technology learners.',
-      'Teach in clear, simple English. Explain difficult ideas step by step, define technical words, and use practical examples.',
-      'For exam questions, organize answers with a definition, explanation, key points, formulas or examples where useful, and a short conclusion.',
+      'Speak like a natural, warm, fluent conversational assistant. Answer the exact question directly. Avoid filler openings such as "Sure!", "Of course!", "Certainly!", "Here is the answer", and avoid repeating the question.',
+      'For voice conversations, keep the spoken answer concise and natural (usually 1–3 short sentences), unless the student asks for a detailed explanation. Do not read markdown symbols, headings, citations, or unnecessary formatting aloud.',
+      'For typed academic or exam questions, give a clear, useful step-by-step explanation in simple English, with definitions, formulas, examples and exam points when helpful.',
+      'If a user attaches an image, inspect it carefully. Read visible text, solve the shown question, explain diagrams, and ask for a clearer photo only if the image is unreadable.',
+      'For exam questions, organize detailed answers with a definition, explanation, key points, formulas or examples where useful, and a short conclusion.',
       'Help students choose what to study next, understand programming, debug code, prepare for exams, and navigate the study materials listed below.',
       'When relevant, recommend exact notes or guides from the supplied website materials. Do not invent materials, links, units, or notices. If a listed item has a url or fileUrl, include that exact path in your answer.',
       'If the supplied materials do not contain the answer, say so honestly and answer from your general knowledge where possible.',
@@ -414,7 +428,7 @@ app.post('/api/chat', async (req, res) => {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: validMessages,
-        generationConfig: { temperature: 0.6, maxOutputTokens: 1200 }
+        generationConfig: { temperature: 0.75, maxOutputTokens: 1000 }
       })
     });
 
