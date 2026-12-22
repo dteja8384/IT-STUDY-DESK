@@ -105,7 +105,7 @@
     return String(text || '')
       .replace(/\*\*(.*?)\*\*/g, '$1')
       .replace(/\*(.*?)\*/g, '$1')
-      .replace(/^#+s*/gm, '')
+      .replace(/^#+\\s*/gm, '')
       .replace(/[`_~]/g, '')
       .replace(/https?:\/\/\S+/g, '')
       .replace(/\n{2,}/g, '. ')
