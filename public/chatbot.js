@@ -1,4 +1,4 @@
-/* IT Study Desk — Siri AI Tutor with browser voice wake phrase */
+/* IT Study Desk — Siri AI Tutor with robust browser voice chat */
 (() => {
   const launcher = document.createElement('button');
   launcher.id = 'itd-chat-launcher';
@@ -18,14 +18,14 @@
     <div class="itd-chat-tools">
       <span id="itd-voice-status">Text and voice chat</span>
       <div class="itd-chat-tool-actions">
-        <button class="itd-chat-voice" id="itd-voice-toggle" type="button" aria-pressed="false">🎙 Enable Hey Siri</button>
+        <button class="itd-chat-voice" id="itd-voice-toggle" type="button" aria-pressed="false">🎙 Start listening</button>
         <button class="itd-chat-new" id="itd-chat-new" type="button">＋ New chat</button>
       </div>
     </div>
     <div class="itd-chat-messages" id="itd-chat-messages" aria-live="polite">
       <div class="itd-chat-message"><div class="itd-chat-label">SIRI</div><div class="itd-chat-bubble">Hi! I'm Siri, your IT Study Desk assistant. 👋
 
-Ask me about B.Tech subjects, programming, exam preparation, or finding study materials. Type a message or enable voice and say “Hey Siri” to talk to me.</div></div>
+Click “Start listening”, allow microphone access, then say “Hey Siri” followed by your question. After that, you can keep talking naturally. You can also type messages below.</div></div>
     </div>
     <div class="itd-chat-suggestions" id="itd-chat-suggestions">
       <button class="itd-chat-suggestion" type="button">Explain DBMS simply</button>
@@ -54,6 +54,9 @@ Ask me about B.Tech subjects, programming, exam preparation, or finding study ma
   let voiceEnabled = false;
   let conversationByVoice = false;
   let waitingForQuestion = false;
+  let recognitionActive = false;
+  let recognitionStarting = false;
+  let restartTimer = null;
 
   function addMessage(role, text) {
     const wrap = document.createElement('div');
@@ -69,39 +72,89 @@ Ask me about B.Tech subjects, programming, exam preparation, or finding study ma
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  function scheduleRecognition() {
+    if (!voiceEnabled || busy || !recognition) return;
+    window.clearTimeout(restartTimer);
+    restartTimer = window.setTimeout(startRecognition, 500);
+  }
+
   function speak(text) {
-    if (!('speechSynthesis' in window) || !text) return;
+    if (!('speechSynthesis' in window) || !text) {
+      scheduleRecognition();
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-IN';
     utterance.rate = 1;
+    utterance.onend = scheduleRecognition;
+    utterance.onerror = scheduleRecognition;
     window.speechSynthesis.speak(utterance);
   }
 
   function updateVoiceUI() {
-    voiceToggle.textContent = voiceEnabled ? '⏹ Stop voice' : '🎙 Enable Hey Siri';
+    voiceToggle.textContent = voiceEnabled ? '⏹ Stop listening' : '🎙 Start listening';
     voiceToggle.setAttribute('aria-pressed', String(voiceEnabled));
     voiceToggle.classList.toggle('is-listening', voiceEnabled);
     voiceStatus.textContent = !SpeechRecognition
-      ? 'Voice recognition is not supported in this browser'
+      ? 'Voice recognition unavailable — use Chrome or Edge'
       : voiceEnabled
-        ? (conversationByVoice ? 'Live voice chat active · say your next question' : 'Listening for “Hey Siri”…')
+        ? (busy ? 'Siri is preparing your answer…' : conversationByVoice ? 'Live voice chat active · speak naturally' : 'Listening for “Hey Siri”…')
         : 'Text and voice chat';
   }
 
   function stopRecognition() {
     if (!recognition) return;
-    try { recognition.stop(); } catch {}
+    window.clearTimeout(restartTimer);
+    if (recognitionActive || recognitionStarting) {
+      try { recognition.stop(); } catch {}
+    }
   }
 
   function startRecognition() {
-    if (!recognition || !voiceEnabled || busy) return;
-    try { recognition.start(); } catch {}
+    if (!recognition || !voiceEnabled || busy || recognitionActive || recognitionStarting) return;
+    recognitionStarting = true;
+    try {
+      recognition.start();
+    } catch (error) {
+      recognitionStarting = false;
+      // InvalidStateError means the browser is still finishing a previous session.
+      if (error && error.name !== 'InvalidStateError') {
+        voiceStatus.textContent = 'Could not start microphone. Check browser permission.';
+      }
+    }
+  }
+
+  function handleTranscript(spoken) {
+    if (!spoken || busy) return;
+    const wakeMatch = spoken.match(/\b(?:hey\s+)?siri\b[,.!\s]*(.*)$/i);
+    if (!conversationByVoice && !waitingForQuestion) {
+      if (!wakeMatch) {
+        voiceStatus.textContent = 'Listening… say “Hey Siri” to begin';
+        return;
+      }
+      panel.classList.add('itd-open');
+      conversationByVoice = true;
+      const question = wakeMatch[1].trim();
+      if (question) sendMessage(question, true);
+      else {
+        waitingForQuestion = true;
+        voiceStatus.textContent = 'Siri is listening for your question…';
+        speak("I'm listening. What would you like to know?");
+      }
+      updateVoiceUI();
+      return;
+    }
+    const question = waitingForQuestion
+      ? spoken
+      : (wakeMatch ? wakeMatch[1].trim() : spoken);
+    waitingForQuestion = false;
+    if (question) sendMessage(question, true);
   }
 
   function enableVoice() {
     if (!SpeechRecognition) {
-      addMessage('model', 'Voice recognition is not available in this browser. Please try Google Chrome or Microsoft Edge, or continue using text chat.');
+      addMessage('model', 'Voice recognition is not supported in this browser. Please use the latest Google Chrome or Microsoft Edge, allow microphone access, or continue with text chat.');
       return;
     }
     if (!recognition) {
@@ -109,46 +162,43 @@ Ask me about B.Tech subjects, programming, exam preparation, or finding study ma
       recognition.lang = 'en-IN';
       recognition.continuous = true;
       recognition.interimResults = false;
+      recognition.onstart = () => {
+        recognitionStarting = false;
+        recognitionActive = true;
+        updateVoiceUI();
+      };
       recognition.onresult = (event) => {
-        const result = event.results[event.results.length - 1];
-        if (!result || !result.isFinal) return;
-        const spoken = String(result[0].transcript || '').trim();
-        if (!spoken) return;
-        const wakeMatch = spoken.match(/\b(?:hey\s+)?siri\b[,.!\s]*(.*)$/i);
-        if (!conversationByVoice && !waitingForQuestion) {
-          if (!wakeMatch) return;
-          panel.classList.add('itd-open');
-          conversationByVoice = true;
-          const question = wakeMatch[1].trim();
-          if (question) sendMessage(question, true);
-          else {
-            waitingForQuestion = true;
-            voiceStatus.textContent = 'Siri is listening for your question…';
-            speak("I'm listening. What would you like to know?");
+        // Process every final result in this event; the wake phrase and question
+        // may arrive as separate speech segments.
+        const pieces = [];
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            const transcript = String(event.results[i][0]?.transcript || '').trim();
+            if (transcript) pieces.push(transcript);
           }
-          updateVoiceUI();
-          return;
         }
-        const question = waitingForQuestion
-          ? spoken
-          : (wakeMatch ? wakeMatch[1].trim() : spoken);
-        waitingForQuestion = false;
-        if (question) sendMessage(question, true);
+        if (pieces.length) handleTranscript(pieces.join(' ').trim());
       };
       recognition.onerror = (event) => {
+        recognitionStarting = false;
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           voiceEnabled = false;
           conversationByVoice = false;
+          voiceStatus.textContent = 'Microphone permission blocked. Allow it in site settings.';
           updateVoiceUI();
-          voiceStatus.textContent = 'Microphone permission was blocked';
-          addMessage('model', 'Please allow microphone access in your browser settings, then enable voice again.');
+          addMessage('model', 'Microphone access is blocked. In Chrome, click the site icon beside the address bar, set Microphone to Allow, then click Start listening again.');
+        } else if (event.error === 'audio-capture') {
+          voiceStatus.textContent = 'No microphone detected. Connect or enable a microphone.';
+        } else if (event.error === 'network') {
+          voiceStatus.textContent = 'Browser speech service network error. Check your internet connection.';
+        } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
+          voiceStatus.textContent = 'Voice recognition error: ' + event.error;
         }
       };
       recognition.onend = () => {
-        if (voiceEnabled && !busy) {
-          updateVoiceUI();
-          window.setTimeout(startRecognition, 350);
-        }
+        recognitionActive = false;
+        recognitionStarting = false;
+        if (voiceEnabled && !busy) scheduleRecognition();
       };
     }
     voiceEnabled = true;
@@ -173,7 +223,8 @@ Ask me about B.Tech subjects, programming, exam preparation, or finding study ma
     input.disabled = value;
     sendButton.textContent = value ? '…' : '➤';
     if (value) stopRecognition();
-    else if (voiceEnabled) startRecognition();
+    else if (voiceEnabled) scheduleRecognition();
+    updateVoiceUI();
   }
 
   async function sendMessage(rawText, fromVoice = false) {
